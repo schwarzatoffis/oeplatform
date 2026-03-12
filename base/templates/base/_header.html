@@ -45,6 +45,20 @@
          role="button"
          data-bs-toggle="dropdown"
          aria-haspopup="true"
+         aria-expanded="false">NFDI Registry</a>
+      <div class="dropdown-menu" aria-labelledby="navbarDropdownFS">
+        <a class="dropdown-item"
+           href="{% url 'nfdi_registry:nfdi-registry' %}">JSON Schema</a>
+        <a class="dropdown-item" href="{% url 'nfdi_registry:nfdi-registry-shacl' %}">SHACL</a>
+      </div>
+    </li>
+    <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle"
+         href="#"
+         id="navbarDropdownFS"
+         role="button"
+         data-bs-toggle="dropdown"
+         aria-haspopup="true"
          aria-expanded="false">Factsheets</a>
       <div class="dropdown-menu" aria-labelledby="navbarDropdownFS">
         <a class="dropdown-item"

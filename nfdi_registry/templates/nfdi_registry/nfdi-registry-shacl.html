@@ -1,0 +1,48 @@
+{% extends "base/base.html" %}
+{% load nfdi_registry_tags %}
+{% block main-content-body %}
+  <script src="https://cdn.jsdelivr.net/npm/@ulb-darmstadt/shacl-form/dist/bundle.js" type="module"></script>
+  <h1>NFDI4Energy Simulation Software Registry - SHACL based</h1>
+  Based on <a href="https://github.com/ULB-Darmstadt/shacl-form">SHACL Form Generator</a>.
+  A nice example can be found <a href="https://ulb-darmstadt.github.io/shacl-form/#example">here</a>.
+  <h2>Demo from SHACL tool</h2>
+  <shacl-form data-shapes="{{ 'data/demo2.shacl'|read_file_content }}"
+              data-values="{{ 'data/demo2_data.ttl'|read_file_content }}"
+              data-collapse
+              data-submit-button></shacl-form>
+  <div id="actionButton">
+    <button id="exportButton">Export Form Data</button>
+    <p id="exportResult" style="display:none"></p>
+  </div>
+  <h2>ERSMeta</h2>
+  <shacl-form data-shapes="{{ 'data/ERSMeta.ttl'|read_file_content }}"
+              data-values="{{ 'data/mango.ttl'|read_file_content }}"
+              data-collapse
+              data-submit-button></shacl-form>
+  <script>
+    const form = document.querySelector("shacl-form")
+    const exportButton = document.getElementById("exportButton")
+    const exportResult = document.getElementById("exportResult")
+
+    form.addEventListener('change', event => {
+      // check if form data validates according to the SHACL shapes
+      if (event.detail?.valid) {
+        // serialize the RDF graph and log it
+        const triples = form.serialize()
+        console.log('entered form data', triples)
+        // store the data somewhere, e.g. in a triple store
+      }
+    })
+
+    exportButton.addEventListener('click', () => {
+      const triples = form.serialize()
+      exportResult.style.display = 'block'
+      exportResult.innerHTML = `
+        <strong>Exported Data:</strong><br>
+        <pre>${JSON.stringify(triples, null, 2)}</pre>
+        <br><em>Data length: ${triples.length} triples</em>
+      `
+      console.log('Button clicked - exported data:', triples)
+    })
+  </script>
+{% endblock %}

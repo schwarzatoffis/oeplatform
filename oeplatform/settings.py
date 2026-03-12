@@ -165,6 +165,7 @@ INSTALLED_APPS = (
     "owlready2",
     "compressor",
     "oekg",
+    "nfdi_registry",
 )
 
 MIDDLEWARE = (
