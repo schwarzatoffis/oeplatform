@@ -2,6 +2,7 @@
 SPDX-FileCopyrightText: 2025 Christian Winger <https://github.com/wingechr> © Öko-Institut e.V.
 SPDX-FileCopyrightText: 2025 Jonas Huber <https://github.com/jh-RLI> © Reiner Lemoine Institut
 SPDX-FileCopyrightText: 2025 Christian Winger <https://github.com/wingechr> © Öko-Institut e.V.
+SPDX-FileCopyrightText: 2026 Vismaya Jochem <https://github.com/vismayajochem> © Reiner Lemoine Institut
 
 SPDX-License-Identifier: CC0-1.0
 -->
@@ -10,13 +11,13 @@ SPDX-License-Identifier: CC0-1.0
 
 ## Changes
 
-- Reviewer&Contributor page: calculation of percentage of progress of reviewed
-  fields takes into account empty fields
-  [(#1386)](https://github.com/OpenEnergyPlatform/oeplatform/pull/1386)
-
 ## Features
 
 ## Bugs
+
+- Fix navigation box during the OPR; show proper information and jump to next
+  field that needs review. Hide start button for OPR if metadata is empty.
+  [(#2310)](https://github.com/OpenEnergyPlatform/oeplatform/pull/2310)
 
 ## Documentation updates
 
