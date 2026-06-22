@@ -1,0 +1,4 @@
+[submodule "smecs"]
+	path = smecs
+	url = https://github.com/schwarzatoffis/SMECS.git
+	branch = nfdi4energy_software_registry

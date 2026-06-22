@@ -1,0 +1,455 @@
+{% extends "base/base-full.html" %}
+{% load static %}
+
+{% block title %} - NFDI4Energy Software Registry{% endblock %}
+
+{% block after-head %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/nfdi-software-registry.css' %}?v=2">
+{% endblock %}
+
+{% block main-content-body %}
+<div class="nfdi-software-registry">
+  <header class="registry-header">
+    <h1>NFDI4Energy Simulation Software Registry</h1>
+    <p>Browse energy research software in the registry</p>
+  </header>
+
+  <div class="registry-layout">
+    <aside class="filter-sidebar">
+      <div class="filter-bar">
+        <div class="filter-group column-visibility">
+          <label>Visible Columns: <span id="column-count">7</span></label>
+          <div class="column-toggle-btn" id="column-toggle-btn">Manage ▼</div>
+          <div class="column-dropdown" id="column-dropdown" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="search-input">Search by name:</label>
+          <input type="text" id="search-input" placeholder="Search software...">
+        </div>
+
+        <div class="filter-group">
+          <label for="type-filter">Type:</label>
+          <select id="type-filter">
+            <option value="">All Types</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="language-filter">Language:</label>
+          <select id="language-filter">
+            <option value="">All Languages</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="category-filter">Category:</label>
+          <select id="category-filter">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="status-filter">Status:</label>
+          <select id="status-filter">
+            <option value="">All Statuses</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="license-filter">License:</label>
+          <select id="license-filter">
+            <option value="">All Licenses</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="open-source-filter">Open Source:</label>
+          <select id="open-source-filter">
+            <option value="">All</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+      </div>
+    </aside>
+
+    <div class="software-section">
+      <div class="pagination-bar">
+        <label for="page-size-select">
+          Show:
+          <select id="page-size-select">
+            <option value="10">10</option>
+            <option value="25" selected>25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="all">All</option>
+          </select>
+          entries
+        </label>
+        <span class="pagination-info" id="pagination-info"></span>
+        <div class="pagination-controls" id="pagination-controls"></div>
+      </div>
+
+      <table class="software-table">
+        <thead>
+          <tr id="column-header-row">
+          </tr>
+        </thead>
+        <tbody id="software-table-body">
+          <tr class="empty">
+            <td colspan="7">Loading...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const softwareData = {{ software_json|safe }};
+
+  let filteredSoftware = [...softwareData];
+  let currentPage = 1;
+  let pageSize = 25;
+  let sortColumn = 'softwareName';
+  let sortDirection = 'asc';
+
+  const AVAILABLE_COLUMNS = [
+    { key: 'softwareName',        label: 'Name',             sortable: true  },
+    { key: 'types',               label: 'Type',             sortable: true  },
+    { key: 'languages',           label: 'Language',         sortable: true  },
+    { key: 'categories',          label: 'Category',         sortable: true  },
+    { key: 'statuses',            label: 'Status',           sortable: true  },
+    { key: 'licenses',            label: 'License',          sortable: true  },
+    { key: 'isAccessibleForFree', label: 'Open Source',      sortable: true  },
+    { key: 'description',         label: 'Description',      sortable: false },
+    { key: 'softwareVersion',     label: 'Version',          sortable: false },
+    { key: 'downloadUrl',         label: 'Download URL',     sortable: false },
+    { key: 'codeRepository',      label: 'Code Repository',  sortable: false },
+    { key: 'documentationUrl',    label: 'Documentation',    sortable: false },
+    { key: 'url',                 label: 'URL',              sortable: false },
+    { key: 'operatingSystem',     label: 'OS',               sortable: false },
+    { key: 'dateCreated',         label: 'Created',          sortable: false },
+    { key: 'dateModified',        label: 'Modified',         sortable: false },
+    { key: 'sourceType',          label: 'Source Type',      sortable: false },
+  ];
+
+  const DEFAULT_VISIBLE = ['softwareName','types','languages','categories','statuses','licenses','isAccessibleForFree'];
+  let visibleColumns = [];
+
+  function initColumns() {
+    const saved = localStorage.getItem('nfdiRegistryVisibleColumns');
+    visibleColumns = saved ? JSON.parse(saved) : [...DEFAULT_VISIBLE];
+  }
+
+  function saveColumns() {
+    localStorage.setItem('nfdiRegistryVisibleColumns', JSON.stringify(visibleColumns));
+  }
+
+  function renderTableHead() {
+    const tr = document.getElementById('column-header-row');
+    tr.innerHTML = '';
+    visibleColumns.forEach(key => {
+      const col = AVAILABLE_COLUMNS.find(c => c.key === key);
+      const th = document.createElement('th');
+      if (col.sortable) {
+        th.className = 'sortable';
+        th.dataset.sort = key;
+        th.innerHTML = col.label + ' <span class="sort-icon" id="sort-' + key + '"></span>';
+        th.addEventListener('click', () => handleSort(key));
+        th.style.cursor = 'pointer';
+        th.title = 'Click to sort';
+      } else {
+        th.textContent = col.label;
+      }
+      tr.appendChild(th);
+    });
+    updateSortIcons();
+  }
+
+  function renderColumnDropdown() {
+    const dropdown = document.getElementById('column-dropdown');
+    const checkboxes = AVAILABLE_COLUMNS
+      .filter(c => c.key !== 'softwareName')
+      .map(col => {
+        const checked = visibleColumns.includes(col.key) ? 'checked' : '';
+        return `<label><input type="checkbox" value="${col.key}" ${checked}> <span>${col.label}</span></label>`;
+      }).join('');
+    dropdown.innerHTML = checkboxes + '<hr><button class="reset-columns-btn" id="reset-columns-btn">Reset to defaults</button>';
+    document.getElementById('column-count').textContent = visibleColumns.length;
+  }
+
+  function updateThead() {
+    renderTableHead();
+    displayResults();
+  }
+
+  const searchInput = document.getElementById('search-input');
+  const typeFilter = document.getElementById('type-filter');
+  const languageFilter = document.getElementById('language-filter');
+  const categoryFilter = document.getElementById('category-filter');
+  const statusFilter = document.getElementById('status-filter');
+  const licenseFilter = document.getElementById('license-filter');
+  const openSourceFilter = document.getElementById('open-source-filter');
+  const pageSizeSelect = document.getElementById('page-size-select');
+  const tbody = document.getElementById('software-table-body');
+
+  function populateDropdowns() {
+    const types = new Set();
+    const languages = new Set();
+    const categories = new Set();
+    const statuses = new Set();
+    const licenses = new Set();
+
+    softwareData.forEach(s => {
+      if (s.types) {
+        s.types.split(', ').forEach(t => { if (t.trim()) types.add(t.trim()); });
+      }
+      if (s.languages) {
+        s.languages.split(', ').forEach(l => { if (l.trim()) languages.add(l.trim()); });
+      }
+      if (s.categories) {
+        s.categories.split(', ').forEach(c => { if (c.trim()) categories.add(c.trim()); });
+      }
+      if (s.statuses) {
+        s.statuses.split(', ').forEach(ss => { if (ss.trim()) statuses.add(ss.trim()); });
+      }
+      if (s.licenses) {
+        s.licenses.split(', ').forEach(l => { if (l.trim()) licenses.add(l.trim()); });
+      }
+    });
+
+    [types, languages, categories, statuses, licenses].forEach((set, idx) => {
+      const selectId = ['type-filter', 'language-filter', 'category-filter', 'status-filter', 'license-filter'][idx];
+      const select = document.getElementById(selectId);
+      set.forEach(val => {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = val;
+        select.appendChild(opt);
+      });
+    });
+  }
+
+  function filterSoftware() {
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const typeValue = typeFilter.value;
+    const languageValue = languageFilter.value;
+    const categoryValue = categoryFilter.value;
+    const statusValue = statusFilter.value;
+    const licenseValue = licenseFilter.value;
+    const openSourceValue = openSourceFilter.value;
+
+    filteredSoftware = softwareData.filter(s => {
+      const matchesName = !searchTerm || (s.softwareName && s.softwareName.toLowerCase().includes(searchTerm));
+      const matchesType = !typeValue || (s.types && s.types.toLowerCase().includes(typeValue.toLowerCase()));
+      const matchesLanguage = !languageValue || (s.languages && s.languages.toLowerCase().includes(languageValue.toLowerCase()));
+      const matchesCategory = !categoryValue || (s.categories && s.categories.toLowerCase().includes(categoryValue.toLowerCase()));
+      const matchesStatus = !statusValue || (s.statuses && s.statuses.toLowerCase().includes(statusValue.toLowerCase()));
+      const matchesLicense = !licenseValue || (s.licenses && s.licenses.toLowerCase().includes(licenseValue.toLowerCase()));
+      const matchesOpenSource = !openSourceValue ||
+        (openSourceValue === 'yes' && s.isAccessibleForFree === 'true') ||
+        (openSourceValue === 'no' && s.isAccessibleForFree === 'false');
+      return matchesName && matchesType && matchesLanguage && matchesCategory && matchesStatus && matchesLicense && matchesOpenSource;
+    });
+
+    sortSoftware();
+    currentPage = 1;
+    displayResults();
+  }
+
+  function sortSoftware() {
+    filteredSoftware.sort((a, b) => {
+      let valA = a[sortColumn] || '';
+      let valB = b[sortColumn] || '';
+      if (typeof valA === 'string') valA = valA.toLowerCase();
+      if (typeof valB === 'string') valB = valB.toLowerCase();
+      if (valA < valB) return sortDirection === 'asc' ? -1 : 1;
+      if (valA > valB) return sortDirection === 'asc' ? 1 : -1;
+      return 0;
+    });
+    updateSortIcons();
+  }
+
+  function updateSortIcons() {
+    document.querySelectorAll('.sort-icon').forEach(icon => icon.textContent = '');
+    const activeIcon = document.getElementById('sort-' + sortColumn);
+    if (activeIcon) {
+      activeIcon.textContent = sortDirection === 'asc' ? '▲' : '▼';
+    }
+  }
+
+  function handleSort(column) {
+    if (sortColumn === column) {
+      sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+      sortColumn = column;
+      sortDirection = 'asc';
+    }
+    sortSoftware();
+    currentPage = 1;
+    displayResults();
+  }
+
+  function displayResults() {
+    const paginationInfo = document.getElementById('pagination-info');
+    const paginationControls = document.getElementById('pagination-controls');
+
+    if (filteredSoftware.length === 0) {
+      tbody.innerHTML = `<tr class="empty"><td colspan="${visibleColumns.length}">No software found matching your criteria</td></tr>`;
+      paginationInfo.textContent = '';
+      paginationControls.innerHTML = '';
+      return;
+    }
+
+    const totalEntries = filteredSoftware.length;
+    const totalPages = pageSize === 'all' ? 1 : Math.ceil(totalEntries / pageSize);
+
+    if (currentPage > totalPages) currentPage = 1;
+
+    const startIndex = pageSize === 'all' ? 0 : (currentPage - 1) * pageSize;
+    const endIndex = pageSize === 'all' ? totalEntries : startIndex + pageSize;
+    const pageData = filteredSoftware.slice(startIndex, endIndex);
+
+    tbody.innerHTML = pageData.map(s => {
+      const isAccessible = s.isAccessibleForFree === 'true';
+      const softwareId = s.software || '';
+      const detailUrl = softwareId ? `/nfdi-registry/software/${encodeURIComponent(softwareId)}` : '#';
+      return '<tr>' + visibleColumns.map(key => {
+        if (key === 'softwareName') {
+          return `<td><a href="${detailUrl}">${escapeHtml(s.softwareName || 'N/A')}</a></td>`;
+        }
+        if (key === 'isAccessibleForFree') {
+          return `<td><span class="badge ${isAccessible ? 'badge-yes' : 'badge-no'}">${isAccessible ? 'Yes' : 'No'}</span></td>`;
+        }
+        let val = s[key];
+        if (!val) return '<td>-</td>';
+        if (key === 'licenses' && val.length > 20) val = val.substring(0, 20) + '...';
+        return `<td>${escapeHtml(val)}</td>`;
+      }).join('') + '</tr>';
+    }).join('');
+
+    if (pageSize === 'all') {
+      paginationInfo.textContent = `Showing all ${totalEntries} entries`;
+      paginationControls.innerHTML = '';
+    } else {
+      paginationInfo.textContent = `Showing ${startIndex + 1}-${Math.min(endIndex, totalEntries)} of ${totalEntries} entries`;
+      let controlsHTML = '';
+      if (totalPages > 1) {
+        const maxButtons = 5;
+        let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
+        let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+        if (endPage - startPage < maxButtons - 1) {
+          startPage = Math.max(1, endPage - maxButtons + 1);
+        }
+        controlsHTML += `<button onclick="goToPage(1)" ${currentPage === 1 ? 'disabled' : ''}>&laquo;</button>`;
+        controlsHTML += `<button onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>&lsaquo;</button>`;
+        for (let i = startPage; i <= endPage; i++) {
+          controlsHTML += `<button onclick="goToPage(${i})" class="${i === currentPage ? 'active' : ''}">${i}</button>`;
+        }
+        controlsHTML += `<button onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>&rsaquo;</button>`;
+        controlsHTML += `<button onclick="goToPage(${totalPages})" ${currentPage === totalPages ? 'disabled' : ''}>&raquo;</button>`;
+      }
+      paginationControls.innerHTML = controlsHTML;
+    }
+  }
+
+  window.goToPage = function(page) {
+    currentPage = page;
+    displayResults();
+  };
+
+  function changePageSize() {
+    pageSize = pageSizeSelect.value === 'all' ? 'all' : parseInt(pageSizeSelect.value);
+    currentPage = 1;
+    displayResults();
+  }
+
+  function escapeHtml(text) {
+    if (!text) return '';
+    return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  searchInput.addEventListener('input', () => { currentPage = 1; filterSoftware(); });
+  typeFilter.addEventListener('change', () => { currentPage = 1; filterSoftware(); });
+  languageFilter.addEventListener('change', () => { currentPage = 1; filterSoftware(); });
+  categoryFilter.addEventListener('change', () => { currentPage = 1; filterSoftware(); });
+  statusFilter.addEventListener('change', () => { currentPage = 1; filterSoftware(); });
+  licenseFilter.addEventListener('change', () => { currentPage = 1; filterSoftware(); });
+  openSourceFilter.addEventListener('change', () => { currentPage = 1; filterSoftware(); });
+  pageSizeSelect.addEventListener('change', changePageSize);
+
+  let dropdownClosing = false;
+
+  document.getElementById('column-toggle-btn').addEventListener('click', e => {
+    e.stopPropagation();
+    const dropdown = document.getElementById('column-dropdown');
+    if (dropdown.style.display === 'none') {
+      dropdown.style.display = 'block';
+    } else {
+      dropdown.style.display = 'none';
+    }
+  });
+
+  document.getElementById('column-dropdown').addEventListener('mousedown', e => {
+    if (e.target.type === 'checkbox' || e.target.closest('label')) {
+      dropdownClosing = true;
+    }
+  });
+
+  document.getElementById('column-dropdown').addEventListener('change', e => {
+    if (e.target.type === 'checkbox') {
+      const key = e.target.value;
+      if (key === 'softwareName') {
+        e.target.checked = true;
+        return;
+      }
+      if (e.target.checked) {
+        if (!visibleColumns.includes(key)) visibleColumns.push(key);
+      } else {
+        visibleColumns = visibleColumns.filter(k => k !== key);
+      }
+      saveColumns();
+      renderColumnDropdown();
+      updateThead();
+      dropdownClosing = false;
+    }
+  });
+
+  document.getElementById('column-dropdown').addEventListener('click', e => {
+    if (e.target.id === 'reset-columns-btn') {
+      visibleColumns = [...DEFAULT_VISIBLE];
+      saveColumns();
+      renderColumnDropdown();
+      updateThead();
+    }
+  });
+
+  document.addEventListener('click', e => {
+    if (dropdownClosing) {
+      dropdownClosing = false;
+      return;
+    }
+    if (!e.target.closest('#column-visibility')) {
+      const dropdown = document.getElementById('column-dropdown');
+      if (dropdown) dropdown.style.display = 'none';
+    }
+  });
+
+  if (softwareData.length > 0) {
+    initColumns();
+    populateDropdowns();
+    renderColumnDropdown();
+    renderTableHead();
+    sortSoftware();
+    displayResults();
+  } else {
+    tbody.innerHTML = '<tr class="empty"><td colspan="7">No software data available</td></tr>';
+  }
+})();
+</script>
+{% endblock %}

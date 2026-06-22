@@ -48,7 +48,9 @@
          aria-expanded="false">NFDI Registry</a>
       <div class="dropdown-menu" aria-labelledby="navbarDropdownFS">
         <a class="dropdown-item"
-           href="{% url 'nfdi_registry:nfdi-registry' %}">JSON Schema</a>
+           href="{% url 'nfdi_registry:nfdi-registry-software' %}">Software Registry</a>
+        <a class="dropdown-item"
+           href="{% url 'nfdi_registry:nfdi-registry-json' %}">JSON Schema</a>
         <a class="dropdown-item" href="{% url 'nfdi_registry:nfdi-registry-shacl' %}">SHACL</a>
       </div>
     </li>

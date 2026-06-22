@@ -32,14 +32,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 from django.conf.urls import include
 from django.conf.urls.static import static
 from django.urls import path, re_path
-from django.views.generic import RedirectView
 
-from nfdi_registry.views import (
-    nfdi_registry_view, nfdi_registry_shacl_view,
-)
+from nfdi_registry import views
+
 app_name = "nfdi_registry"
 
 urlpatterns = [
-    re_path(r"^$", nfdi_registry_view, name="nfdi-registry"),
-    re_path(r"^shacl/$", nfdi_registry_shacl_view, name="nfdi-registry-shacl"),
+    path("", views.nfdi_registry_view, name="nfdi-registry"),
+    re_path(r"^shacl/$", views.nfdi_registry_shacl_view, name="nfdi-registry-shacl"),
+    re_path(r"^json/$", views.RegistryJSONSchemaEditView.as_view(), name="nfdi-registry-json"),
+    re_path(r"^software/$", views.software_list_view, name="nfdi-registry-software"),
+    re_path(r"^software/(?P<software_id>.+)/$", views.software_detail_view, name="nfdi-registry-software-detail"),
+    re_path(r"^smecs-edit/(?P<software_id>.+)/$", views.smecs_edit_view, name="nfdi-registry-smecs-edit"),
+    path("v1/software/<path:software_id>/", views.SoftwareMetadataAPIView.as_view(), name="software-metadata"),
 ]
