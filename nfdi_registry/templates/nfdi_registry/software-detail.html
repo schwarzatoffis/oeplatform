@@ -1,0 +1,153 @@
+{% extends "base/base-full.html" %}
+{% load static %}
+
+{% block title %} - {{ software.softwareName }}{% endblock %}
+
+{% block after-head %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/nfdi-software-registry.css' %}">
+{% endblock %}
+
+{% block main-content-body %}
+<div class="software-detail">
+  <div class="detail-header">
+    <a href="{% url 'nfdi_registry:nfdi-registry-software' %}" class="back-link">&larr; Back to Software Registry</a>
+    <h1 class="detail-title">{{ software.softwareName }}</h1>
+    <p class="detail-version">Version: {{ software.softwareVersion|default:"-" }}</p>
+    <a href="{% url 'nfdi_registry:nfdi-registry-smecs-edit' software.software %}"
+       class="btn btn-primary">
+      Edit Metadata
+    </a>
+  </div>
+
+  <div class="detail-grid">
+    <section class="detail-section">
+      <h2>Basic Information</h2>
+      <table class="detail-table">
+        <tbody>
+          <tr>
+            <th>Name</th>
+            <td>{{ software.softwareName|default:"-" }}</td>
+          </tr>
+          <tr>
+            <th>Version</th>
+            <td>{{ software.softwareVersion|default:"-" }}</td>
+          </tr>
+          <tr>
+            <th>Type</th>
+            <td>{{ software.types|default:"-" }}</td>
+          </tr>
+          <tr>
+            <th>Programming Language</th>
+            <td>{{ software.languages|default:"-" }}</td>
+          </tr>
+          <tr>
+            <th>Application Category</th>
+            <td>{{ software.categories|default:"-" }}</td>
+          </tr>
+          <tr>
+            <th>Development Status</th>
+            <td>
+              {% if software.statuses %}
+              <span class="status-badge status-{{ software.statuses|lower }}">
+                {{ software.statuses }}
+              </span>
+              {% else %}
+              -
+              {% endif %}
+            </td>
+          </tr>
+          <tr>
+            <th>Operating System</th>
+            <td>{{ software.operatingSystem|default:"-" }}</td>
+          </tr>
+          <tr>
+            <th>Source</th>
+            <td>{{ software.sourceType|default:"-" }}</td>
+          </tr>
+          <tr>
+            <th>License</th>
+            <td>{{ software.licenses|default:"-" }}</td>
+          </tr>
+          <tr>
+            <th>Open Source</th>
+            <td>
+              {% if software.isAccessibleForFree == 'true' %}
+              <span class="badge badge-yes">Yes</span>
+              {% else %}
+              <span class="badge badge-no">No</span>
+              {% endif %}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="detail-section">
+      <h2>Resources</h2>
+      <table class="detail-table">
+        <tbody>
+          <tr>
+            <th>Website</th>
+            <td class="link-cell">
+              {% if software.url %}<a href="{{ software.url }}" target="_blank" rel="noopener">{{ software.url }}</a>{% else %}-{% endif %}
+            </td>
+          </tr>
+          <tr>
+            <th>Download</th>
+            <td class="link-cell">
+              {% if software.downloadUrl %}<a href="{{ software.downloadUrl }}" target="_blank" rel="noopener">{{ software.downloadUrl }}</a>{% else %}-{% endif %}
+            </td>
+          </tr>
+          <tr>
+            <th>Documentation</th>
+            <td class="link-cell">
+              {% if software.documentationUrl %}<a href="{{ software.documentationUrl }}" target="_blank" rel="noopener">{{ software.documentationUrl }}</a>{% else %}-{% endif %}
+            </td>
+          </tr>
+          <tr>
+            <th>Code Repository</th>
+            <td class="link-cell">
+              {% if software.codeRepository %}<a href="{{ software.codeRepository }}" target="_blank" rel="noopener">{{ software.codeRepository }}</a>{% else %}-{% endif %}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="detail-section">
+    <h2>Description</h2>
+    <p class="description">{{ software.description|default:"-" }}</p>
+  </section>
+
+  <section class="detail-section">
+    <h2>Keywords</h2>
+    <p class="keywords">{{ software.keywords|default:"-" }}</p>
+  </section>
+
+  <section class="detail-section">
+    <h2>Software Requirements</h2>
+    <p class="requirements">{{ software.requirements|default:"-" }}</p>
+  </section>
+
+  <section class="detail-section metadata">
+    <h2>Metadata</h2>
+    <table class="detail-table">
+      <tbody>
+        <tr>
+          <th>Created</th>
+          <td>{{ software.dateCreated|default:"-" }}</td>
+        </tr>
+        <tr>
+          <th>Last Modified</th>
+          <td>{{ software.dateModified|default:"-" }}</td>
+        </tr>
+        <tr>
+          <th>Software ID</th>
+          <td>{{ software.software|default:"-" }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,3430 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "This metadata schema includes general metadata elements for research software in the energy domain.",
+  "additionalProperties": false,
+  "type": "object",
+  "version": "0.8",
+  "title": "EnergyResearchSoftware",
+  "format": "categories",
+  "basicCategoryTitle": "ERSMeta overview",
+  "required": [
+    "@context",
+    "name",
+    "softwareVersion",
+    "programmingLanguage",
+    "description",
+    "keywords",
+    "softwareType",
+    "developmentStatus",
+    "license",
+    "dateCreated",
+    "contributor",
+    "downloadUrl",
+    "metadataVersion",
+    "sdLicense",
+    "sdPublisher"
+  ],
+  "recommended": [
+    "identifier",
+    "inLanguage",
+    "abstract",
+    "domain",
+    "category",
+    "roleInResearch",
+    "url",
+    "developerStructure",
+    "cycleOfUpdates",
+    "referencePublication",
+    "preferredCitation",
+    "copyrightHolder",
+    "dateModified",
+    "author",
+    "maintainer",
+    "sourceOrganization",
+    "countryOfOrigin",
+    "codeRepository",
+    "documentation",
+    "readme",
+    "supportGiven",
+    "communityInteractions",
+    "usedInPublication",
+    "purpose",
+    "method",
+    "coversSector",
+    "technology",
+    "typicalHardware",
+    "typicalExecutionTime",
+    "processorRequirements",
+    "memoryRequirements",
+    "storageRequirements",
+    "targetProduct",
+    "operatingSystem",
+    "softwareRequirements"
+  ],
+  "properties": {
+    "@id": {
+      "description": "A unique identifier (UUID/DOI) for the collection.",
+      "type": ["string", "null"],
+      "examples": [
+        "https://databus.openenergyplatform.org/oeplatform/supply/wri_global_power_plant_database/"
+      ],
+      "badge": "Platinum",
+      "title": "Dataset Identifier",
+      "format": "uri",
+      "readOnly": true
+    },
+    "resources": {
+      "description": "A collection of related resources.",
+      "type": "array",
+      "title": "Title",
+      "items": {
+        "type": "object",
+        "format": "categories",
+        "properties": {
+          "@id": {
+            "description": "A Uniform Resource Identifier (URI) that links the resource via the OpenEnergyDatabus (DBpedia Databus).",
+            "type": ["string", "null"],
+            "examples": [
+              "https://databus.openenergyplatform.org/oeplatform/supply/wri_global_power_plant_database/2022-11-07/wri_global_power_plant_database_variant=data.csv"
+            ],
+            "badge": "Platinum",
+            "title": "@Id",
+            "readOnly": true
+          },
+          "name": {
+            "description": "A filename or database conform table name.",
+            "type": ["string", "null"],
+            "examples": ["oep_oemetadata_table_example"],
+            "badge": "Iron",
+            "title": "Name"
+          },
+          "topics": {
+            "description": "An array of predefined topics that correspond to the database schemas of the OEP.",
+            "type": "array",
+            "items": {
+              "description": "The topics are used to group the data in the database.",
+              "type": ["string", "null"],
+              "examples": ["scenario"],
+              "badge": "Bronze",
+              "title": "Topic"
+            },
+            "badge": "Bronze",
+            "title": "Topics"
+          },
+          "title": {
+            "description": "A human readable table name.",
+            "type": ["string", "null"],
+            "examples": ["OEP OEMetadata Example Table"],
+            "badge": "Silver",
+            "title": "Title"
+          },
+          "path": {
+            "description": "A unique identifier (URI/UUID/DOI) for the table or file.",
+            "type": ["string", "null"],
+            "examples": [
+              "http://openenergyplatform.org/database/tables/oep_oemetadata_table_example"
+            ],
+            "badge": "Bronze",
+            "title": "Path",
+            "readOnly": true
+          },
+          "description": {
+            "description": "A description of the table. It should be usable as summary information for the table that is described by the metadata.",
+            "type": ["string", "null"],
+            "examples": [
+              "Example table used to illustrate the OEMetadata structure and meaning."
+            ],
+            "badge": "Silver",
+            "title": "Description"
+          },
+          "languages": {
+            "description": "An array of languages used within the described data structures (e.g. titles, descriptions) or metadata.",
+            "type": "array",
+            "items": {
+              "description": "The language keys must follow the Standard IETF (BCP47) and can be repeated if more languages are used.",
+              "type": ["string", "null"],
+              "examples": ["en-GB", "de-DE"],
+              "badge": "Gold",
+              "title": "Language"
+            },
+            "badge": "Gold",
+            "title": "Languages"
+          },
+          "subject": {
+            "description": "An array of objects that references to the subjects of the resource in ontology terms.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "A class label of the ontology term.",
+                  "type": ["string", "null"],
+                  "examples": ["energy"],
+                  "badge": "Platinum",
+                  "title": "Subject Name",
+                  "format": "autocomplete",
+                  "options": {
+                    "autocomplete": {
+                      "search": "search_name",
+                      "getResultValue": "getResultValue_name",
+                      "renderResult": "renderResult_name",
+                      "autoSelect": true
+                    }
+                  }
+                },
+                "@id": {
+                  "description": "A unique identifier (URI/IRI) of the ontology class.",
+                  "type": ["string", "null"],
+                  "examples": [
+                    "https://openenergyplatform.org/ontology/oeo/OEO_00000150"
+                  ],
+                  "badge": "Platinum",
+                  "title": "Subject Identifier",
+                  "format": "uri"
+                },
+                "openModalButton": {
+                  "description": "Button to open a modal for HTMX request",
+                  "format": "button",
+                  "options": {
+                    "button": {
+                      "text": "Open OEO-extended",
+                      "icon": "external-link-alt",
+                      "action": "openModalAction"
+                    }
+                  }
+                }
+              },
+              "badge": "Platinum",
+              "title": "Subject"
+            },
+            "badge": "Platinum",
+            "title": "Subject"
+          },
+          "keywords": {
+            "description": "An array of freely selectable keywords that help with searching and structuring.",
+            "type": "array",
+            "items": {
+              "description": "The keyword are used and managed in the OEP as table tags.",
+              "type": ["string", "null"],
+              "examples": ["example", "ODbL-1.0", "NFDI4Energy"],
+              "badge": "Silver",
+              "title": "Keyword"
+            },
+            "badge": "Silver",
+            "title": "Keywords"
+          },
+          "publicationDate": {
+            "description": "A date of publication of the data or metadata. The date format is ISO 8601 (YYYY-MM-DD).",
+            "type": ["string", "null"],
+            "examples": ["2024-10-15"],
+            "badge": "Bronze",
+            "title": "Publication Date",
+            "format": "date"
+          },
+          "embargoPeriod": {
+            "description": "An object that describes the embargo period during which public access to the data is not allowed.",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "The start date of the embargo period. The date of the data (metadata) upload.",
+                "type": ["string", "null"],
+                "examples": ["2024-10-11"],
+                "badge": "Bronze",
+                "title": "Embargo Period Start",
+                "format": "date"
+              },
+              "end": {
+                "description": "The end date of the embargo period. This is the intended publication date.",
+                "type": ["string", "null"],
+                "examples": ["2025-01-01"],
+                "badge": "Bronze",
+                "title": "Embargo Period End (Publication Date)",
+                "format": "date"
+              },
+              "isActive": {
+                "description": "A boolean key that indicates if the embargo period is currently active. Must be changed to False on the embargo period end date.",
+                "type": ["boolean", "null"],
+                "examples": [true],
+                "badge": "Bronze",
+                "title": "Embargo Period is Active "
+              }
+            },
+            "badge": "Bronze",
+            "title": "Embargo Period"
+          },
+          "context": {
+            "description": "An Object that describes the general setting, environment or project leading to the creation or maintenance of this dataset. In science this can be the research project.",
+            "type": "object",
+            "properties": {
+              "title": {
+                "description": "A title of the associated project.",
+                "type": ["string", "null"],
+                "examples": ["NFDI4Energy"],
+                "badge": "Gold",
+                "title": "Context Title"
+              },
+              "homepage": {
+                "description": "A URL of the project.",
+                "type": ["string", "null"],
+                "examples": ["https://nfdi4energy.uol.de/"],
+                "badge": "Gold",
+                "title": "Homepage",
+                "format": "uri"
+              },
+              "documentation": {
+                "description": "A URL of the project documentation.",
+                "type": ["string", "null"],
+                "examples": ["https://nfdi4energy.uol.de/sites/about_us/"],
+                "badge": "Gold",
+                "title": "Documentation"
+              },
+              "sourceCode": {
+                "description": "A URL of the source code of the project.",
+                "type": ["string", "null"],
+                "examples": ["https://github.com/NFDI4Energy"],
+                "badge": "Gold",
+                "title": "Source Code"
+              },
+              "publisher": {
+                "description": "The publishing agency of the data. This can be the OEP.",
+                "type": ["string", "null"],
+                "examples": ["Open Energy Platform (OEP)"],
+                "badge": "Bronze",
+                "title": "Publisher"
+              },
+              "publisherLogo": {
+                "description": "A URL to the logo of the publishing agency of data.",
+                "type": ["string", "null"],
+                "examples": [
+                  "https://github.com/OpenEnergyPlatform/organisation/blob/production/logo/OpenEnergyFamily_Logo_OpenEnergyPlatform.svg"
+                ],
+                "badge": "Gold",
+                "title": "Publisher Logo",
+                "format": "uri"
+              },
+              "contact": {
+                "description": "A reference to the creator or maintainer of the data set. This can be an email address or a GitHub handle.",
+                "type": ["string", "null"],
+                "examples": ["contact@example.com"],
+                "badge": "Gold",
+                "title": "E-Mail Contact",
+                "format": "email"
+              },
+              "fundingAgency": {
+                "description": "A name of the entity providing the funding. This can be a government agency or a company.",
+                "type": ["string", "null"],
+                "examples": [" Deutsche Forschungsgemeinschaft (DFG)"],
+                "badge": "Gold",
+                "title": "Funding Agency"
+              },
+              "fundingAgencyLogo": {
+                "description": "A URL to the logo or image of the funding agency.",
+                "type": ["string", "null"],
+                "examples": [
+                  "https://upload.wikimedia.org/wikipedia/commons/8/86/DFG-logo-blau.svg"
+                ],
+                "badge": "Gold",
+                "title": "Funding Agency Logo",
+                "format": "uri"
+              },
+              "grantNo": {
+                "description": "An identifying grant number. In case of a publicly funded project, this number is assigned by the funding agency.",
+                "type": ["string", "null"],
+                "examples": ["501865131"],
+                "badge": "Gold",
+                "title": "Grant Number"
+              }
+            },
+            "badge": "Gold",
+            "title": "Context"
+          },
+          "spatial": {
+            "description": "An object that describes the spatial context of the data.",
+            "type": "object",
+            "format": "categories",
+            "properties": {
+              "location": {
+                "description": "An object that describes a covered area or region.",
+                "type": "object",
+                "properties": {
+                  "address": {
+                    "description": "An address of the location of the data. May be specified with street name, house number, zip code, and city name.",
+                    "type": ["string", "null"],
+                    "examples": ["Rudower Chaussee 12, 12489 Berlin"],
+                    "badge": "Silver",
+                    "title": "Address"
+                  },
+                  "@id": {
+                    "description": "A path or URI to a specific location. It can use Wikidata or OpenStreetMap.",
+                    "type": ["string", "null"],
+                    "examples": ["https://www.wikidata.org/wiki/Q77077223"],
+                    "badge": "Platinum",
+                    "title": "Address Identifier"
+                  },
+                  "latitude": {
+                    "description": "The latitude (lat) information of the location. Specifies the north / south position of the geometry.",
+                    "type": ["string", "null"],
+                    "examples": ["52.432822"],
+                    "badge": "Gold",
+                    "title": "Latitude"
+                  },
+                  "longitude": {
+                    "description": "The longitude (lon) information of the location. Specifies the east / west position of the geometry.",
+                    "type": ["string", "null"],
+                    "examples": ["13.5351004"],
+                    "badge": "Gold",
+                    "title": "Longitude"
+                  }
+                },
+                "badge": "Silver",
+                "title": "Location"
+              },
+              "extent": {
+                "description": "An object that describes a covered area or region.",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "description": "The name of the region.",
+                    "type": ["string", "null"],
+                    "examples": ["Berlin"],
+                    "badge": "Silver",
+                    "title": "Extent Name"
+                  },
+                  "@id": {
+                    "description": "A URI reference for the region.",
+                    "type": ["string", "null"],
+                    "examples": ["https://www.wikidata.org/wiki/Q64"],
+                    "format": "uri",
+                    "badge": "Platinum",
+                    "title": "Extent Identifier"
+                  },
+                  "resolutionValue": {
+                    "description": "The value of the spatial resolution.",
+                    "type": ["string", "null"],
+                    "examples": ["100"],
+                    "badge": "Silver",
+                    "title": "Spatial Resolution Value"
+                  },
+                  "resolutionUnit": {
+                    "description": "The unit of the spatial resolution.",
+                    "type": ["string", "null"],
+                    "examples": ["m"],
+                    "badge": "Silver",
+                    "title": "Spatial Resolution Unit"
+                  },
+                  "boundingBox": {
+                    "description": "The covered area specified by the coordinates of a bounding box. The format is [minLon, minLat, maxLon, maxLat] or [W,S,E,N].",
+                    "type": "array",
+                    "examples": [13.08825, 52.33859, 13.76104, 52.6754],
+                    "items": {
+                      "type": ["number", "null"]
+                    },
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "badge": "Gold",
+                    "title": "Bounding Box"
+                  },
+                  "crs": {
+                    "description": "The Coordinate Reference System, specified as an EPSG code.",
+                    "type": ["string", "null"],
+                    "examples": ["EPSG:4326"],
+                    "badge": "Gold",
+                    "title": " Coordinate Reference System (CRS)"
+                  }
+                },
+                "badge": "Silver",
+                "title": "Extent"
+              }
+            },
+            "badge": "Silver",
+            "title": "Spatial"
+          },
+          "temporal": {
+            "description": "An object with the time period covered in the data. Temporal information should contain either a \"referenceDate\" or the keys that describe a time series, in rare cases both.",
+            "type": "object",
+            "properties": {
+              "referenceDate": {
+                "description": "A base year, month or day. The time for which the data is should be accurate. Date Format is ISO 8601.",
+                "type": ["string", "null"],
+                "examples": ["2020-01-01"],
+                "badge": "Silver",
+                "title": "Reference Date",
+                "format": "date"
+              },
+              "timeseries": {
+                "description": "An array that describe the timeseries.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "description": "The start time of a time series.",
+                      "type": ["string", "null"],
+                      "examples": ["2020-01-01T00:00:00+00:00"],
+                      "badge": "Silver",
+                      "title": "Timeseries Start",
+                      "format": "date-time"
+                    },
+                    "end": {
+                      "description": "The temporal end point of a time series.",
+                      "type": ["string", "null"],
+                      "examples": ["2020-01-01T23:59:30+00:00"],
+                      "badge": "Silver",
+                      "title": "Timeseries End",
+                      "format": "date-time"
+                    },
+                    "resolutionValue": {
+                      "description": "The time span between individual information points in a time series. The value of the resolution.",
+                      "type": ["string", "null"],
+                      "examples": ["15"],
+                      "badge": "Silver",
+                      "title": "Timeseries Resolution Value"
+                    },
+                    "resolutionUnit": {
+                      "description": "The unit of the temporal resolution.",
+                      "type": ["string", "null"],
+                      "examples": ["min"],
+                      "badge": "Silver",
+                      "title": "Timeseries Resolution Unit"
+                    },
+                    "alignment": {
+                      "description": "An indicator of whether timestamps in a time series are to the left, right or in the centre.",
+                      "type": ["string", "null"],
+                      "examples": ["left"],
+                      "badge": "Gold",
+                      "title": "Timeseries Alignment"
+                    },
+                    "aggregationType": {
+                      "description": "An indicator of whether the values are a sum, an average or a current value.",
+                      "type": ["string", "null"],
+                      "examples": ["current"],
+                      "badge": "Gold",
+                      "title": "Timeseries Aggregation Type"
+                    }
+                  },
+                  "badge": "Silver",
+                  "title": "Timeseries"
+                },
+                "badge": "Silver",
+                "title": "Timeseries"
+              }
+            },
+            "badge": "Silver",
+            "title": "Temporal"
+          },
+          "sources": {
+            "description": "An array of objects with the used and underlying sources of the data and metadata.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "format": "categories",
+              "properties": {
+                "title": {
+                  "description": "A human readable title of the source, a document title or organisation name.",
+                  "type": ["string", "null"],
+                  "examples": [
+                    "IPCC Sixth Assessment Report (AR6) - Climate Change 2023 - Synthesis Report"
+                  ],
+                  "badge": "Bronze",
+                  "title": "Source Title"
+                },
+                "authors": {
+                  "description": "An array of the full names of the authors of the source material.",
+                  "type": "array",
+                  "items": {
+                    "description": "The authors of the source.",
+                    "type": ["string", "null"],
+                    "examples": [
+                      "Hoesung Lee",
+                      "Jos\u00e9 Romero",
+                      "The Core Writing Team"
+                    ],
+                    "badge": "Bronze",
+                    "title": "Author"
+                  },
+                  "badge": "Bronze",
+                  "title": "Authors"
+                },
+                "description": {
+                  "description": "A free text description of the source.",
+                  "type": ["string", "null"],
+                  "examples": [
+                    "A Report of the Intergovernmental Panel on Climate Change."
+                  ],
+                  "badge": "Bronze",
+                  "title": "Source Description"
+                },
+                "publicationYear": {
+                  "description": "Indicates the year when the work was published.",
+                  "type": ["string", "null"],
+                  "examples": ["2023"],
+                  "badge": "Bronze",
+                  "title": "Publication Year"
+                },
+                "path": {
+                  "description": "A DOI or link to the original source.",
+                  "type": ["string", "null"],
+                  "examples": [
+                    "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_FullVolume.pdf"
+                  ],
+                  "badge": "Bronze",
+                  "title": "DOI",
+                  "format": "uri"
+                },
+                "sourceLicenses": {
+                  "type": "array",
+                  "items": {
+                    "description": "An array of objects of licenses under which the described source is provided. See https://openenergyplatform.github.io/academy/courses/08_licensing/ for further information.",
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "description": "The SPDX identifier.",
+                        "type": ["string", "null"],
+                        "examples": ["CC-BY-4.0"],
+                        "badge": "Bronze",
+                        "title": "Name"
+                      },
+                      "title": {
+                        "description": "The official (human readable) title of the license.",
+                        "type": ["string", "null"],
+                        "examples": [
+                          "Creative Commons Attribution 4.0 International"
+                        ],
+                        "badge": "Bronze",
+                        "title": "Title"
+                      },
+                      "path": {
+                        "description": "A link or path to the license text.",
+                        "type": ["string", "null"],
+                        "examples": [
+                          "https://creativecommons.org/licenses/by/4.0/legalcode"
+                        ],
+                        "badge": "Bronze",
+                        "title": "License Identifier",
+                        "format": "uri"
+                      },
+                      "instruction": {
+                        "description": "A short description of rights and obligations. The use of tl;drLegal is recommended.",
+                        "type": ["string", "null"],
+                        "examples": [
+                          "You are free to share and change, but you must attribute. See https://tldrlegal.com/license/odc-open-database-license-odbl for further information."
+                        ],
+                        "badge": "Bronze",
+                        "title": "Instruction"
+                      },
+                      "attribution": {
+                        "description": "A copyright owner of the source. Must be provided if attribution licenses are used.",
+                        "type": ["string", "null"],
+                        "examples": [
+                          "\u00a9 Intergovernmental Panel on Climate Change 2023"
+                        ],
+                        "badge": "Bronze",
+                        "title": "Attribution"
+                      },
+                      "copyrightStatement": {
+                        "description": "A link or path that proves that the source or data has the appropriate license. This can be a page number or website imprint.",
+                        "type": ["string", "null"],
+                        "examples": ["https://www.ipcc.ch/copyright/"],
+                        "badge": "Bronze",
+                        "title": "Copyright Statement"
+                      }
+                    },
+                    "badge": "Bronze",
+                    "title": "Licenses"
+                  },
+                  "badge": "Bronze",
+                  "title": "Licenses"
+                }
+              },
+              "badge": "Bronze",
+              "title": "Sources"
+            },
+            "badge": "Bronze",
+            "title": "Sources"
+          },
+          "licenses": {
+            "description": "An array of objects of licenses under which the described data is provided.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "The SPDX identifier.",
+                  "type": ["string", "null"],
+                  "examples": ["ODbL-1.0"],
+                  "badge": "Bronze",
+                  "title": "Name"
+                },
+                "title": {
+                  "description": "The official (human readable) title of the license.",
+                  "type": ["string", "null"],
+                  "examples": ["Open Data Commons Open Database License 1.0"],
+                  "badge": "Bronze",
+                  "title": "Title"
+                },
+                "path": {
+                  "description": "A link or path to the license text.",
+                  "type": ["string", "null"],
+                  "examples": [
+                    "https://opendatacommons.org/licenses/odbl/1-0/index.html"
+                  ],
+                  "badge": "Bronze",
+                  "title": "Path",
+                  "format": "uri"
+                },
+                "instruction": {
+                  "description": "A short description of rights and obligations. The use of tl;drLegal is recommended.",
+                  "type": ["string", "null"],
+                  "examples": [
+                    "You are free to share and change, but you must attribute, and share derivations under the same license. See https://tldrlegal.com/license/odc-open-database-license-(odbl) for further information."
+                  ],
+                  "badge": "Bronze",
+                  "title": "Instruction"
+                },
+                "attribution": {
+                  "description": "A copyright holder of the data. Must be provided if attribution licenses are used.",
+                  "type": ["string", "null"],
+                  "examples": ["\u00a9 Reiner Lemoine Institut"],
+                  "badge": "Bronze",
+                  "title": "Attribution"
+                },
+                "copyrightStatement": {
+                  "description": "A link or path that proves that the source or data has the appropriate license. This can be a page number or website imprint.",
+                  "type": ["string", "null"],
+                  "examples": [
+                    "https://github.com/OpenEnergyPlatform/oemetadata/blob/develop/LICENSE.txt"
+                  ],
+                  "badge": "Bronze",
+                  "title": "Copyright Statement"
+                }
+              },
+              "badge": "Bronze",
+              "title": "License"
+            },
+            "badge": "Bronze",
+            "title": "Licenses"
+          },
+          "contributors": {
+            "description": "An array of objects of contributors and contributions to the data or metadata.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "description": "A full name of the contributor.",
+                  "type": ["string", "null"],
+                  "examples": ["Ludwig H\u00fclk"],
+                  "badge": "Bronze",
+                  "title": "Contributor Title"
+                },
+                "path": {
+                  "description": "A qualified link or path pointing to a relevant location online for the contributor. This can be the GitHub page or ORCID.",
+                  "type": ["string", "null"],
+                  "examples": ["https://github.com/Ludwig Huelk"],
+                  "badge": "Bronze",
+                  "title": "Path"
+                },
+                "organization": {
+                  "description": "A string describing the organization this contributor is affiliated to. This can be relevant for the copyright.",
+                  "type": ["string", "null"],
+                  "examples": ["Reiner Lemoine Institut"],
+                  "badge": "Bronze",
+                  "title": "Organization"
+                },
+                "roles": {
+                  "description": "An array describing the roles of the contributor.",
+                  "type": "array",
+                  "items": {
+                    "description": "A role is recommended to follow an established vocabulary, such as DataCite Metadata Schema\u2019s contributorRole or CreDIT. Useful roles to indicate are: creator, contact, and dataCurator.",
+                    "type": ["string", "null"],
+                    "examples": ["creator", "dataCurator"],
+                    "badge": "Bronze",
+                    "title": "Role"
+                  },
+                  "badge": "Bronze",
+                  "title": "Roles"
+                },
+                "date": {
+                  "description": "The date of the final contribution. Date Format is ISO 8601.",
+                  "type": ["string", "null"],
+                  "examples": ["2024-10-21"],
+                  "badge": "Bronze",
+                  "title": "Date",
+                  "format": "date"
+                },
+                "object": {
+                  "description": "The object of the contribution. Which part of the package was supplied or changed.",
+                  "type": ["string", "null"],
+                  "examples": ["data and metadata"],
+                  "badge": "Bronze",
+                  "title": "Object"
+                },
+                "comment": {
+                  "description": "A free-text commentary on what has been done.",
+                  "type": ["string", "null"],
+                  "examples": ["Add metadata example."],
+                  "badge": "Bronze",
+                  "title": "Comment"
+                }
+              },
+              "badge": "Bronze",
+              "title": "Contributor"
+            },
+            "badge": "Bronze",
+            "title": "Contributors"
+          },
+          "type": {
+            "description": "The 'table' type indicates that the resource is tabular as per 'Frictionless Tabular Data' definition.",
+            "type": ["string", "null"],
+            "examples": ["table"],
+            "badge": "Gold",
+            "title": "Type",
+            "options": {
+              "hidden": true
+            }
+          },
+          "format": {
+            "description": "A file extension format. Possible options are 'csv', 'xlsx', 'json', 'PostgreSQL', 'SQLite' and other standard file extensions.",
+            "type": ["string", "null"],
+            "examples": ["CSV"],
+            "badge": "Gold",
+            "title": "Format",
+            "options": {
+              "hidden": true
+            }
+          },
+          "encoding": {
+            "description": "Specifies the character encoding of the resource's data file. The default is 'UTF-8'. The values should be one of the 'Preferred MIME Names'.",
+            "type": ["string", "null"],
+            "examples": ["UTF-8"],
+            "badge": "Gold",
+            "title": "Encoding",
+            "options": {
+              "hidden": true
+            }
+          },
+          "schema": {
+            "description": "An object that describes the structure of a table. It contains all fields (columns of the table), the primary key and optional foreign keys.",
+            "type": "object",
+            "format": "categories",
+            "properties": {
+              "fields": {
+                "description": "An array of objects that describes a field (column) and its detailed information.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "format": "categories",
+                  "basicCategoryTitle": "Column",
+                  "properties": {
+                    "name": {
+                      "description": "The name of the field. The name may only consist of lowercase alphanumeric characters or underscores. It must not begin with a number or an underscore.",
+                      "type": ["string", "null"],
+                      "examples": ["year"],
+                      "badge": "Iron",
+                      "title": "Column Name",
+                      "readOnly": true
+                    },
+                    "description": {
+                      "description": "A text describing the field.",
+                      "type": ["string", "null"],
+                      "examples": [
+                        "Reference year for which the data was collected."
+                      ],
+                      "badge": "Silver",
+                      "title": "Description"
+                    },
+                    "type": {
+                      "description": "The data type of the field. In case of a geom column in a database, also indicate the shape and CRS.",
+                      "type": ["string", "null"],
+                      "examples": ["geometry(Point, 4326)"],
+                      "badge": "Iron",
+                      "title": "Type",
+                      "readOnly": true
+                    },
+                    "nullable": {
+                      "description": "A boolean key to specify that a column can be nullable. True is the default value.",
+                      "type": ["boolean", "null"],
+                      "examples": [true],
+                      "badge": "Iron",
+                      "title": "Nullable",
+                      "readOnly": true
+                    },
+                    "unit": {
+                      "description": "The unit of a field. If it does not apply, use 'null'. If the unit is given in a separate field, reference this field (e.g. 'unit'). Use a space between numbers and units (100 m).",
+                      "type": ["string", "null"],
+                      "examples": ["MW"],
+                      "badge": "Silver",
+                      "title": "Unit"
+                    },
+                    "isAbout": {
+                      "description": "An array of objects that describes the field in ontology terms.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "description": "The class label of the ontology term.",
+                            "type": ["string", "null"],
+                            "examples": ["wind energy converting unit"],
+                            "badge": "Platinum",
+                            "title": "Is About Name",
+                            "format": "autocomplete",
+                            "options": {
+                              "autocomplete": {
+                                "search": "search_name",
+                                "getResultValue": "getResultValue_name",
+                                "renderResult": "renderResult_name",
+                                "autoSelect": true
+                              }
+                            }
+                          },
+                          "@id": {
+                            "description": "The path of the ontology term (IRI).",
+                            "type": ["string", "null"],
+                            "examples": [
+                              "https://openenergyplatform.org/ontology/oeo/OEO_00000044"
+                            ],
+                            "badge": "Platinum",
+                            "title": "Is About Identifier",
+                            "format": "uri"
+                          },
+                          "openModalButton": {
+                            "description": "Button to open a modal for HTMX request",
+                            "format": "button",
+                            "options": {
+                              "button": {
+                                "text": "Open OEO-extended",
+                                "icon": "external-link-alt",
+                                "action": "openModalAction"
+                              }
+                            }
+                          }
+                        },
+                        "badge": "Platinum",
+                        "title": "isAbout"
+                      },
+                      "badge": "Platinum",
+                      "title": "isAbout"
+                    },
+                    "valueReference": {
+                      "description": "An array of objects for an extended description of the values in the column in ontology terms.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "description": "The name of the value in the column.",
+                            "type": ["string", "null"],
+                            "examples": ["onshore"],
+                            "badge": "Platinum",
+                            "title": "Value Reference"
+                          },
+                          "name": {
+                            "description": "The class label of the ontology term in the column.",
+                            "type": ["string", "null"],
+                            "examples": ["onshore wind farm"],
+                            "badge": "Platinum",
+                            "title": "Value Reference Name",
+                            "format": "autocomplete",
+                            "options": {
+                              "autocomplete": {
+                                "search": "search_name",
+                                "getResultValue": "getResultValue_name",
+                                "renderResult": "renderResult_name",
+                                "autoSelect": true
+                              }
+                            }
+                          },
+                          "@id": {
+                            "description": "The path of the ontology term (IRI) in the column.",
+                            "type": ["string", "null"],
+                            "examples": [
+                              "https://openenergyplatform.org/ontology/oeo/OEO_00000311"
+                            ],
+                            "badge": "Platinum",
+                            "title": "Value Reference Identifier",
+                            "format": "uri"
+                          },
+                          "openModalButton": {
+                            "description": "Button to open a modal for HTMX request",
+                            "format": "button",
+                            "options": {
+                              "button": {
+                                "text": "Open OEO-extended",
+                                "icon": "external-link-alt",
+                                "action": "openModalAction"
+                              }
+                            }
+                          }
+                        },
+                        "badge": "Platinum",
+                        "title": "valueReference"
+                      },
+                      "badge": "Platinum",
+                      "title": "valueReference"
+                    }
+                  },
+                  "title": "Field",
+                  "required": ["name", "type", "nullable"]
+                },
+                "title": "Field"
+              },
+              "primaryKey": {
+                "description": "An array of fields that uniquely identifies each row in the table.",
+                "type": "array",
+                "items": {
+                  "description": "The default value is the \u201cid\u201d column.",
+                  "type": ["string", "null"],
+                  "examples": ["id"],
+                  "badge": "Iron",
+                  "title": "Primary key"
+                },
+                "badge": "Iron",
+                "title": "Primary key"
+              },
+              "foreignKeys": {
+                "description": "List of foreign keys.",
+                "type": "array",
+                "items": {
+                  "description": "An array of objects with foreign keys that describe a field that relates to a field in another table.",
+                  "type": "object",
+                  "properties": {
+                    "fields": {
+                      "description": "An array of fields in the table that is constrained by the foreign key.",
+                      "type": "array",
+                      "items": {
+                        "description": "The column in the table that is constrained by the foreign key.",
+                        "type": ["string", "null"],
+                        "examples": ["id", "version"],
+                        "badge": "Iron",
+                        "title": "Foreign Key Field"
+                      },
+                      "badge": "Iron",
+                      "title": "Fields"
+                    },
+                    "reference": {
+                      "description": "The reference to the foreign table.",
+                      "type": "object",
+                      "properties": {
+                        "resource": {
+                          "description": "The referenced foreign table.",
+                          "type": ["string", "null"],
+                          "examples": ["oep_oemetadata_table_example_version"],
+                          "badge": "Iron",
+                          "title": "Foreign Resource"
+                        },
+                        "fields": {
+                          "description": "The foreign resource column.",
+                          "type": "array",
+                          "items": {
+                            "description": "The foreign resource column.",
+                            "type": ["string", "null"],
+                            "examples": ["id", "version"],
+                            "badge": "Iron",
+                            "title": "Field"
+                          },
+                          "badge": "Iron",
+                          "title": "Field"
+                        }
+                      },
+                      "badge": "Iron",
+                      "title": "Reference",
+                      "required": ["resource", "fields"]
+                    }
+                  },
+                  "title": "Foreign Key",
+                  "required": ["fields"]
+                },
+                "badge": "Iron",
+                "title": "Foreign Keys"
+              }
+            },
+            "title": "Data schema",
+            "required": ["primaryKey"]
+          },
+          "dialect": {
+            "description": "The Dialect defines a simple format for describing the various dialects of CSV files in a language-independent manner. In a database, the values in the fields are 'null'.",
+            "type": "object",
+            "properties": {
+              "delimiter": {
+                "description": "The delimiter specifies the character sequence which should separate fields (columns). Common characters are ',' (comma), ';' (semicolon), '.' (point) and '\\t' (tab).",
+                "type": ["string", "null"],
+                "examples": [";"],
+                "badge": "Silver",
+                "title": "Delimiter"
+              },
+              "decimalSeparator": {
+                "description": "The symbol used to separate the integer part from the fractional part of a number written in decimal form. Depending on language and region this symbol can be '.' or ','.",
+                "type": ["string", "null"],
+                "examples": ["."],
+                "badge": "Silver",
+                "title": "Decimal separator"
+              }
+            },
+            "badge": "Silver",
+            "title": "Dialect",
+            "options": {
+              "hidden": true
+            }
+          },
+          "review": {
+            "description": "The metadata on the OEP can go through an open peer review process. See the Academy course [Open Peer Review](https://openenergyplatform.github.io/academy/courses/09_peer_review/) for further information.",
+            "type": "object",
+            "properties": {
+              "path": {
+                "description": "A link or path to the documented open peer review.",
+                "type": ["string", "null"],
+                "examples": ["https://www.example.com"],
+                "badge": null,
+                "title": "Path",
+                "format": "uri"
+              },
+              "badge": {
+                "description": "A badge of either Iron, Bronze, Silver, Gold or Platinum is used to label the quality of the metadata.",
+                "type": ["string", "null"],
+                "examples": ["Platinum"],
+                "badge": null,
+                "title": "Badge"
+              }
+            },
+            "title": "Review",
+            "options": {
+              "hidden": true
+            }
+          }
+        }
+      }
+    },
+    "metaMetadata": {
+      "description": "An object that describes the metadata themselves, their format, version and license.",
+      "type": "object",
+      "properties": {
+        "metadataVersion": {
+          "description": "Type and version number of the metadata.",
+          "examples": ["OEMetadata-2.0.1"],
+          "type": ["string", "null"],
+          "badge": null,
+          "title": "Metadata Version"
+        },
+        "metadataLicense": {
+          "description": "The license of the OEMetadata. ",
+          "type": "object",
+          "properties": {
+            "name": {
+              "description": "The SPDX identifier.",
+              "type": ["string", "null"],
+              "examples": ["CC0-1.0"],
+              "badge": null,
+              "title": "License Name"
+            },
+            "title": {
+              "description": "The official (human readable) title of the license.",
+              "type": ["string", "null"],
+              "examples": ["Creative Commons Zero v1.0 Universal"],
+              "badge": null,
+              "title": "License Title"
+            },
+            "path": {
+              "description": "A link or path to the license text.",
+              "type": ["string", "null"],
+              "examples": ["https://creativecommons.org/publicdomain/zero/1.0"],
+              "badge": null,
+              "title": "License Path",
+              "format": "uri"
+            }
+          },
+          "badge": null,
+          "title": "Metadata License"
+        }
+      },
+      "title": "Meta Metadata",
+      "options": {
+        "hidden": true
+      }
+    },
+    "@context": { "$ref": "#/$defs/@context" },
+    "name": {
+      "description": "Name of the software.",
+      "type": "string",
+      "title": "name"
+    },
+    "acronym": {
+      "description": "Abbreviation of the software name.",
+      "type": "string",
+      "title": "acronym",
+      "examples": ["oep_oemetadata"],
+      "badge": "Iron"
+    },
+    "identifier": {
+      "description": "The identifier property represents any kind of identifier for any kind of Thing, such as DOI, ISBNs, GTIN codes, UUIDs etc.",
+      "type": "string",
+      "title": "identifier"
+    },
+    "logo": {
+      "description": "Link (URL) to the logo of the software.",
+      "type": "string",
+      "title": "logo"
+    },
+    "softwareVersion": {
+      "description": "Version of the software instance as used by the developers.",
+      "type": "string",
+      "title": "softwareVersion"
+    },
+    "programmingLanguage": {
+      "description": "The computer programming language in which the software is written.",
+      "title": "programmingLanguage",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "A# .NET",
+          "A# (Axiom)",
+          "A-0 System",
+          "A+",
+          "A++",
+          "ABAP",
+          "ABC",
+          "ABC ALGOL",
+          "ABLE",
+          "ABSET",
+          "ABSYS",
+          "ACC",
+          "Accent",
+          "Ace DASL",
+          "ACL2",
+          "ACT-III",
+          "Action!",
+          "ActionScript",
+          "Ada",
+          "Adenine",
+          "Agda",
+          "Agilent VEE",
+          "Agora",
+          "AIMMS",
+          "Alef",
+          "ALF",
+          "ALGOL 58",
+          "ALGOL 60",
+          "ALGOL 68",
+          "ALGOL W",
+          "Alice",
+          "Alma-0",
+          "AmbientTalk",
+          "Amiga E",
+          "AMOS",
+          "AMPL",
+          "APL",
+          "App Inventor for Android's visual block language",
+          "AppleScript",
+          "Arc",
+          "ARexx",
+          "Argus",
+          "AspectJ",
+          "Assembly language",
+          "ATS",
+          "Ateji PX",
+          "AutoHotkey",
+          "Autocoder",
+          "AutoIt",
+          "AutoLISP / Visual LISP",
+          "Averest",
+          "AWK",
+          "Axum",
+          "B",
+          "Babbage",
+          "Bash",
+          "BASIC",
+          "bc",
+          "BCPL",
+          "BeanShell",
+          "Batch (Windows/Dos)",
+          "Bertrand",
+          "BETA",
+          "Bigwig",
+          "Bistro",
+          "BitC",
+          "BLISS",
+          "Blue",
+          "Bon",
+          "Boo",
+          "Boomerang",
+          "Bourne shell",
+          "bash",
+          "ksh",
+          "BREW",
+          "BPEL",
+          "C",
+          "C--",
+          "C++",
+          "C#",
+          "C/AL",
+          "Caché ObjectScript",
+          "C Shell",
+          "Caml",
+          "Candle",
+          "Cayenne",
+          "CDuce",
+          "Cecil",
+          "Cel",
+          "Cesil",
+          "Ceylon",
+          "CFEngine",
+          "CFML",
+          "Cg",
+          "Ch",
+          "Chapel",
+          "CHAIN",
+          "Charity",
+          "Charm",
+          "Chef",
+          "CHILL",
+          "CHIP-8",
+          "chomski",
+          "ChucK",
+          "CICS",
+          "Cilk",
+          "CL",
+          "Claire",
+          "Clarion",
+          "Clean",
+          "Clipper",
+          "CLIST",
+          "Clojure",
+          "CLU",
+          "CMS-2",
+          "COBOL",
+          "Cobra",
+          "CODE",
+          "CoffeeScript",
+          "Cola",
+          "ColdC",
+          "ColdFusion",
+          "COMAL",
+          "Combined Programming Language",
+          "COMIT",
+          "Common Intermediate Language",
+          "Common Lisp",
+          "COMPASS",
+          "Component Pascal",
+          "Constraint Handling Rules",
+          "Converge",
+          "Cool",
+          "Coq",
+          "Coral 66",
+          "Corn",
+          "CorVision",
+          "COWSEL",
+          "CPL",
+          "csh",
+          "CSP",
+          "Csound",
+          "CUDA",
+          "Curl",
+          "Curry",
+          "Cyclone",
+          "Cython",
+          "D",
+          "DASL",
+          "DASL",
+          "Dart",
+          "DataFlex",
+          "Datalog",
+          "DATATRIEVE",
+          "dBase",
+          "dc",
+          "DCL",
+          "Deesel",
+          "Delphi",
+          "DinkC",
+          "DIBOL",
+          "Dog",
+          "Draco",
+          "DRAKON",
+          "Dylan",
+          "DYNAMO",
+          "E",
+          "E#",
+          "Ease",
+          "Easy PL/I",
+          "Easy Programming Language",
+          "EASYTRIEVE PLUS",
+          "ECMAScript",
+          "Edinburgh IMP",
+          "EGL",
+          "Eiffel",
+          "ELAN",
+          "Elixir",
+          "Elm",
+          "Emacs Lisp",
+          "Emerald",
+          "Epigram",
+          "EPL",
+          "Erlang",
+          "es",
+          "Escapade",
+          "Escher",
+          "ESPOL",
+          "Esterel",
+          "Etoys",
+          "Euclid",
+          "Euler",
+          "Euphoria",
+          "EusLisp Robot Programming Language",
+          "CMS EXEC",
+          "EXEC 2",
+          "Executable UML",
+          "F",
+          "F#",
+          "Factor",
+          "Falcon",
+          "Fancy",
+          "Fantom",
+          "FAUST",
+          "Felix",
+          "Ferite",
+          "FFP",
+          "Fjölnir",
+          "FL",
+          "Flavors",
+          "Flex",
+          "FLOW-MATIC",
+          "FOCAL",
+          "FOCUS",
+          "FOIL",
+          "FORMAC",
+          "@Formula",
+          "Forth",
+          "Fortran",
+          "Fortress",
+          "FoxBase",
+          "FoxPro",
+          "FP",
+          "FPr",
+          "Franz Lisp",
+          "Frege",
+          "F-Script",
+          "FSProg",
+          "G",
+          "Google Apps Script",
+          "Game Maker Language",
+          "GameMonkey Script",
+          "GAMS",
+          "GAP",
+          "G-code",
+          "Genie",
+          "GDL",
+          "Gibiane",
+          "GJ",
+          "GEORGE",
+          "GLSL",
+          "GNU E",
+          "GM",
+          "Go",
+          "Go!",
+          "GOAL",
+          "Gödel",
+          "Godiva",
+          "GOM (Good Old Mad)",
+          "Goo",
+          "Gosu",
+          "GOTRAN",
+          "GPSS",
+          "GraphTalk",
+          "GRASS",
+          "Groovy",
+          "Hack (programming language)",
+          "HAL/S",
+          "Hamilton C shell",
+          "Harbour",
+          "Hartmann pipelines",
+          "Haskell",
+          "Haxe",
+          "High Level Assembly",
+          "HLSL",
+          "Hop",
+          "Hope",
+          "Hugo",
+          "Hume",
+          "HyperTalk",
+          "IBM Basic assembly language",
+          "IBM HAScript",
+          "IBM Informix-4GL",
+          "IBM RPG",
+          "ICI",
+          "Icon",
+          "Id",
+          "IDL",
+          "Idris",
+          "IMP",
+          "Inform",
+          "Io",
+          "Ioke",
+          "IPL",
+          "IPTSCRAE",
+          "ISLISP",
+          "ISPF",
+          "ISWIM",
+          "J",
+          "J#",
+          "J++",
+          "JADE",
+          "Jako",
+          "JAL",
+          "Janus",
+          "JASS",
+          "Java",
+          "JavaScript",
+          "JCL",
+          "JEAN",
+          "Join Java",
+          "JOSS",
+          "Joule",
+          "JOVIAL",
+          "Joy",
+          "JScript",
+          "JScript .NET",
+          "JavaFX Script",
+          "Julia",
+          "Jython",
+          "K",
+          "Kaleidoscope",
+          "Karel",
+          "Karel++",
+          "KEE",
+          "Kixtart",
+          "KIF",
+          "Kojo",
+          "Kotlin",
+          "KRC",
+          "KRL",
+          "KUKA",
+          "KRYPTON",
+          "ksh",
+          "L",
+          "L# .NET",
+          "LabVIEW",
+          "Ladder",
+          "Lagoona",
+          "LANSA",
+          "Lasso",
+          "LaTeX",
+          "Lava",
+          "LC-3",
+          "Leda",
+          "Legoscript",
+          "LIL",
+          "LilyPond",
+          "Limbo",
+          "Limnor",
+          "LINC",
+          "Lingo",
+          "Linoleum",
+          "LIS",
+          "LISA",
+          "Lisaac",
+          "Lisp",
+          "Lite-C",
+          "Lithe",
+          "Little b",
+          "Logo",
+          "Logtalk",
+          "LPC",
+          "LSE",
+          "LSL",
+          "LiveCode",
+          "LiveScript",
+          "Lua",
+          "Lucid",
+          "Lustre",
+          "LYaPAS",
+          "Lynx",
+          "M2001",
+          "M4",
+          "Machine code",
+          "MAD",
+          "MAD/I",
+          "Magik",
+          "Magma",
+          "make",
+          "Maple",
+          "MAPPER",
+          "MARK-IV",
+          "Mary",
+          "MASM Microsoft Assembly x86",
+          "Mathematica",
+          "MATLAB",
+          "Maxima",
+          "Macsyma",
+          "Max",
+          "MaxScript",
+          "Maya (MEL)",
+          "MDL",
+          "Mercury",
+          "Mesa",
+          "Metacard",
+          "Metafont",
+          "MetaL",
+          "Microcode",
+          "MicroScript",
+          "MIIS",
+          "MillScript",
+          "MIMIC",
+          "Mirah",
+          "Miranda",
+          "MIVA Script",
+          "ML",
+          "Moby",
+          "Model 204",
+          "Modelica",
+          "Modula",
+          "Modula-2",
+          "Modula-3",
+          "Mohol",
+          "MOO",
+          "Mortran",
+          "Mouse",
+          "MPD",
+          "CIL",
+          "MSL",
+          "MUMPS",
+          "NASM",
+          "NATURAL",
+          "Napier88",
+          "Neko",
+          "Nemerle",
+          "nesC",
+          "NESL",
+          "Net.Data",
+          "NetLogo",
+          "NetRexx",
+          "NewLISP",
+          "NEWP",
+          "Newspeak",
+          "NewtonScript",
+          "NGL",
+          "Nial",
+          "Nice",
+          "Nickle",
+          "Nim",
+          "NPL",
+          "Not eXactly C",
+          "Not Quite C",
+          "NSIS",
+          "Nu",
+          "NWScript",
+          "NXT-G",
+          "o:XML",
+          "Oak",
+          "Oberon",
+          "Obix",
+          "OBJ2",
+          "Object Lisp",
+          "ObjectLOGO",
+          "Object REXX",
+          "Object Pascal",
+          "Objective-C",
+          "Objective-J",
+          "Obliq",
+          "Obol",
+          "OCaml",
+          "occam",
+          "occam-π",
+          "Octave",
+          "OmniMark",
+          "Onyx",
+          "OpenCL",
+          "OpenEdge ABL",
+          "OPL",
+          "OpenVera",
+          "OPRG",
+          "OptimJ",
+          "Orc",
+          "ORCA/Modula-2",
+          "Oriel",
+          "Orwell",
+          "Oxygene",
+          "Oz",
+          "P",
+          "P4",
+          "P#",
+          "PARI/GP",
+          "Pascal",
+          "Pawn",
+          "PCASTL",
+          "PCF",
+          "PEARL",
+          "PeopleCode",
+          "Perl",
+          "PDL",
+          "Pharo",
+          "PHP",
+          "PICT",
+          "Pike",
+          "PILOT",
+          "Pipelines",
+          "Pizza",
+          "PL-11",
+          "PL/0",
+          "PL/B",
+          "PL/C",
+          "PL/I",
+          "PL/M",
+          "PL/P",
+          "PL/SQL",
+          "PL360",
+          "PLEX",
+          "PLEXIL",
+          "Plus",
+          "POP-11",
+          "POP-2",
+          "Pony",
+          "Portable Game Notation",
+          "PostScript",
+          "POV-Ray SDL",
+          "Powerhouse",
+          "PowerBuilder",
+          "PowerShell",
+          "PPL",
+          "Processing",
+          "Prograph",
+          "PROIV",
+          "Prolog",
+          "Promela",
+          "PROSE modeling language",
+          "PROTEL",
+          "ProvideX",
+          "Pure",
+          "Pure Data",
+          "PureBasic",
+          "PureScript",
+          "Python",
+          "Q (equational programming language)",
+          "Q (programming language from Kx Systems)",
+          "Qalb",
+          "QPL",
+          "QtScript",
+          "QuakeC",
+          "QPL",
+          "R",
+          "R++",
+          "Racket",
+          "RAPID",
+          "Raven",
+          "RDL",
+          "REBOL",
+          "Red",
+          "Redcode",
+          "REFAL",
+          "Reia",
+          "Revolution",
+          "REXX",
+          "Ring",
+          "Rlab",
+          "ROOP",
+          "RPG",
+          "RPL",
+          "RSL",
+          "RTL/2",
+          "Ruby",
+          "RuneScript",
+          "Rust",
+          "S",
+          "S-Lang",
+          "S-PLUS",
+          "S/SL",
+          "S2",
+          "SabreTalk",
+          "SAIL",
+          "SALSA",
+          "SAM76",
+          "SAS",
+          "SASL",
+          "Sather",
+          "Sawzall",
+          "Scala",
+          "Scheme",
+          "Scilab",
+          "Scratch",
+          "Script.NET",
+          "Sed",
+          "Seed7",
+          "Self",
+          "SenseTalk",
+          "SequenceL",
+          "SETL",
+          "SIMPOL",
+          "SIGNAL",
+          "SiMPLE",
+          "SIMSCRIPT",
+          "Simula",
+          "Simulink",
+          "SISAL",
+          "SLIP",
+          "SMALL",
+          "Smalltalk",
+          "SML",
+          "Snap!",
+          "SNOBOL",
+          "SPARK",
+          "Speedcode",
+          "SPIN",
+          "SP/k",
+          "SPSS",
+          "SQR",
+          "Squeak",
+          "Squirrel",
+          "SR",
+          "S/SL",
+          "Starlogo",
+          "Strand",
+          "Stateflow",
+          "Subtext",
+          "SuperCollider",
+          "SuperTalk",
+          "Swift",
+          "SYMPL",
+          "SystemVerilog",
+          "T",
+          "TACL",
+          "TADS",
+          "TAL",
+          "Tcl",
+          "Tea",
+          "TECO",
+          "TELCOMP",
+          "TeX",
+          "TEX",
+          "TIE",
+          "Toccata",
+          "TOM",
+          "TOM-Script",
+          "Tool Command Language",
+          "Turing",
+          "TUTOR",
+          "TXL",
+          "TypeScript",
+          "U-SQL",
+          "Ubercode",
+          "UCSD Pascal",
+          "Umple",
+          "Unicon",
+          "Uniface",
+          "UNITY",
+          "Unix shell",
+          "UnrealScript",
+          "V",
+          "Vala",
+          "VBA",
+          "VBScript",
+          "Verilog",
+          "VHDL",
+          "Visual Basic",
+          "Visual Basic .NET",
+          "Visual DataFlex",
+          "Visual DialogScript",
+          "Visual FoxPro",
+          "Visual J++",
+          "Visual J#",
+          "Visual Objects",
+          "VSXu",
+          "WATFIV",
+          "WebDNA",
+          "WebQL",
+          "Whiley",
+          "Winbatch",
+          "Wolfram",
+          "Wyvern",
+          "X++",
+          "X10",
+          "XBase++",
+          "XBase",
+          "XC",
+          "xHarbour",
+          "XL",
+          "Xojo",
+          "XOTcl",
+          "XPath",
+          "XPL",
+          "XPL0",
+          "XQuery",
+          "XSB",
+          "XSLT",
+          "Xtend",
+          "Yorick",
+          "Yoix",
+          "YQL",
+          "YUI",
+          "Z notation",
+          "ZPL",
+          "Zig",
+          "ZOPL",
+          "ZPL"
+        ]
+      }
+    },
+    "inLanguage": {
+      "description": "Language used within the software (e.g. variables, documentation). Standard: IETF (BCP47)",
+      "type": "array",
+      "title": "inLanguage",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ar-SA",
+          "bn-BD",
+          "bn-IN",
+          "cs-CZ",
+          "da-DK",
+          "de-AT",
+          "de-CH",
+          "de-DE",
+          "el-GR",
+          "en-AU",
+          "en-CA",
+          "en-GB",
+          "en-IE",
+          "en-IN",
+          "en-NZ",
+          "en-US",
+          "en-ZA",
+          "es-AR",
+          "es-CL",
+          "es-CO",
+          "es-ES",
+          "es-MX",
+          "es-US",
+          "fi-FI",
+          "fr-BE",
+          "fr-CA",
+          "fr-CH",
+          "fr-FR",
+          "he-IL",
+          "hi-IN",
+          "hu-HU",
+          "id-ID",
+          "it-CH",
+          "it-IT",
+          "ja-JP",
+          "ko-KR",
+          "nl-BE",
+          "nl-NL",
+          "no-NO",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ro-RO",
+          "ru-RU",
+          "sk-SK",
+          "sv-SE",
+          "ta-IN",
+          "ta-LK",
+          "th-TH",
+          "tr-TR",
+          "zh-CN",
+          "zh-HK",
+          "zh-TW"
+        ]
+      }
+    },
+    "abstract": {
+      "description": "A one-line summary of what the software does.",
+      "type": "string",
+      "title": "abstract"
+    },
+    "description": {
+      "description": "A description of the software. Max 200 words.",
+      "type": "string",
+      "title": "description"
+    },
+    "keywords": {
+      "description": "Keywords or tags used to describe this software.",
+      "title": "keywords",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "graphicalAbstract": {
+      "description": "Link (URL) to a graphical overview on the functionality of the software.",
+      "type": "string",
+      "title": "graphicalAbstract"
+    },
+    "domain": {
+      "description": "Research domain for which the software was written.",
+      "title": "domain",
+      "type": "array",
+      "items": {
+        "enum": [
+          "Chemistry",
+          "Computer Science",
+          "Construction Engineering and Architecture",
+          "Economics",
+          "Electrical Engineering and Information Technology",
+          "Fluid Mechanics, Technical Thermodynamics and Thermal Energy Engineering",
+          "Geosciences",
+          "Jurisprudence",
+          "Materials Engineering",
+          "Materials Science",
+          "Mathematics",
+          "Mechanics and Constructive Mechanical Engineering",
+          "Physics",
+          "Process Engineering, Technical Chemistry",
+          "Production Technology",
+          "Social Science",
+          "Systems Engineering"
+        ]
+      }
+    },
+    "category": {
+      "description": "Research category for which the software was written.",
+      "title": "category",
+      "type": "array",
+      "items": {
+        "enum": [
+          "Control strategies for energy systems",
+          "Energy markets",
+          "Grid planning",
+          "Other",
+          "Research on components",
+          "Transition of the energy system"
+        ]
+      }
+    },
+    "softwareType": {
+      "description": "Type of software application, e.g. 'script'.",
+      "title": "softwareType",
+      "type": "array",
+      "items": {
+        "enum": [
+          "Command-line tool",
+          "Database portal",
+          "Desktop application",
+          "GUI-framework",
+          "Library",
+          "Plug-in",
+          "Script",
+          "Web API",
+          "Web application",
+          "Web service",
+          "Workbench",
+          "Workflow"
+        ]
+      }
+    },
+    "roleInResearch": {
+      "description": "Kind of tasks that the software tasks over in research.",
+      "title": "roleInResearch",
+      "type": "array",
+      "items": {
+        "enum": [
+          "Agent-based Modeling",
+          "Collaboration Software",
+          "Control and Monitoring Software (Embedded, Web-based, Native)",
+          "Data Analytics",
+          "Data Assimilation",
+          "Data Collection",
+          "Data Management",
+          "Decision Analysis",
+          "Integrative Analysis",
+          "Laboratory Notebooks",
+          "Libraries",
+          "Machine Learning",
+          "Modeling and Simulation",
+          "Numerical Modeling",
+          "Observation Data Analytics",
+          "Pipelines/Workflows",
+          "Proof-of-Concept Software",
+          "Research Infrastructure Software",
+          "Scientific Visualization",
+          "Simulation Data Analytics",
+          "Software Management",
+          "Statistical Analysis"
+        ]
+      }
+    },
+    "developmentStatus": {
+      "description": "Description of development status, e.g. Active, inactive, suspended. See repostatus.org",
+      "title": "developmentStatus",
+      "enum": [
+        "Abandoned",
+        "Active",
+        "Concept",
+        "Inactive",
+        "Moved",
+        "Suspended",
+        "Unsupported",
+        "WIP"
+      ]
+    },
+    "cycleOfUpdates": {
+      "description": "How often is the software updated?",
+      "title": "cycleOfUpdates",
+      "enum": [
+        "Irregularly",
+        "Monthly",
+        "Quarterly",
+        "Weekly"
+      ]
+    },
+    "developerStructure": {
+      "description": "Structure of the development team.",
+      "title": "developerStructure",
+      "type": "array",
+      "items": {
+        "enum": [
+          "Community (Closed Source Research Software)",
+          "Community (Open Source Research Software)",
+          "Community (Research Software as a Service)",
+          "Contractor (Closed Source Research Software)",
+          "Contractor (Open Source Resarch Software)",
+          "Contractor (Research Software as a Service)",
+          "Individual Researcher",
+          "Local Research Group",
+          "Project Group"
+        ]
+      }
+    },
+    "issueTracker": {
+      "description": "Link (URL) to software bug reporting or issue tracking system",
+      "type": "string",
+      "title": "issueTracker"
+    },
+    "url": {
+      "description": "Homepage of the tool. URL of the item.",
+      "title": "website",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "referencePublication": {
+      "minItems": 1,
+      "description": "Any academic publication which describes the software.",
+      "type": "array",
+      "title": "referencePublication",
+      "items": { "$ref": "#/$defs/ScholarlyArticle" }
+    },
+    "preferredCitation": {
+      "description": "A reference to another work that should be cited instead of the software or dataset itself. Note that the principles of ?\"software citation\"?and \"data citation\" require that software should be cited on the same basis as any other research product such as a paper or a book. Adding a different preferred citation may result in a violation of the respective primary principle, \"Importance\", when others cite this work.",
+      "title": "preferredCitation",
+      "$ref": "#/$defs/ScholarlyArticle"
+    },
+    "license": {
+      "minItems": 1,
+      "description": "A license document that applies to this software.",
+      "type": "array",
+      "title": "license",
+      "items": { "$ref": "#/$defs/CreativeWork" }
+    },
+    "isAccessibleForFree": {
+      "description": "A flag to signal that the software is accessible for free.",
+      "type": "boolean",
+      "title": "isAccessibleForFree"
+    },
+    "estimatedCost": {
+      "description": "Typical cost for licensing the software, if available.",
+      "title": "estimatedCost",
+      "$ref": "#/$defs/MonetaryAmount"
+    },
+    "copyrightHolder": {
+      "minItems": 1,
+      "description": "The party holding the legal copyright to the CreativeWork.",
+      "type": "array",
+      "title": "copyrightHolder",
+      "items": { "$ref": "#/$defs/Organization" }
+    },
+    "dateCreated": {
+      "format": "date",
+      "description": "The date on which the software was initially created.",
+      "type": "string",
+      "title": "dateCreated"
+    },
+    "dateModified": {
+      "format": "date",
+      "description": "The date on which the software was most recently modified.",
+      "type": "string",
+      "title": "dateModified"
+    },
+    "countryOfOrigin": {
+      "description": "Country where the software was developed. Country codes as defined by ISO 3166-1 alpha-2 should be used.",
+      "title": "countryOfOrigin",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "AD",
+          "AE",
+          "AF",
+          "AG",
+          "AI",
+          "AL",
+          "AM",
+          "AO",
+          "AQ",
+          "AR",
+          "AS",
+          "AT",
+          "AU",
+          "AW",
+          "AX",
+          "AZ",
+          "BA",
+          "BB",
+          "BD",
+          "BE",
+          "BF",
+          "BG",
+          "BH",
+          "BI",
+          "BJ",
+          "BL",
+          "BM",
+          "BN",
+          "BO",
+          "BQ",
+          "BR",
+          "BS",
+          "BT",
+          "BV",
+          "BW",
+          "BY",
+          "BZ",
+          "CA",
+          "CC",
+          "CD",
+          "CF",
+          "CG",
+          "CH",
+          "CI",
+          "CK",
+          "CL",
+          "CM",
+          "CN",
+          "CO",
+          "CR",
+          "CU",
+          "CV",
+          "CW",
+          "CX",
+          "CY",
+          "CZ",
+          "DE",
+          "DJ",
+          "DK",
+          "DM",
+          "DO",
+          "DZ",
+          "EC",
+          "EE",
+          "EG",
+          "EH",
+          "ER",
+          "ES",
+          "ET",
+          "FI",
+          "FJ",
+          "FK",
+          "FM",
+          "FO",
+          "FR",
+          "GA",
+          "GB",
+          "GD",
+          "GE",
+          "GF",
+          "GG",
+          "GH",
+          "GI",
+          "GL",
+          "GM",
+          "GN",
+          "GP",
+          "GQ",
+          "GR",
+          "GS",
+          "GT",
+          "GU",
+          "GW",
+          "GY",
+          "HK",
+          "HM",
+          "HN",
+          "HR",
+          "HT",
+          "HU",
+          "ID",
+          "IE",
+          "IL",
+          "IM",
+          "IN",
+          "IO",
+          "IQ",
+          "IR",
+          "IS",
+          "IT",
+          "JE",
+          "JM",
+          "JO",
+          "JP",
+          "KE",
+          "KG",
+          "KH",
+          "KI",
+          "KM",
+          "KN",
+          "KP",
+          "KR",
+          "KW",
+          "KY",
+          "KZ",
+          "LA",
+          "LB",
+          "LC",
+          "LI",
+          "LK",
+          "LR",
+          "LS",
+          "LT",
+          "LU",
+          "LV",
+          "LY",
+          "MA",
+          "MC",
+          "MD",
+          "ME",
+          "MF",
+          "MG",
+          "MH",
+          "MK",
+          "ML",
+          "MM",
+          "MN",
+          "MO",
+          "MP",
+          "MQ",
+          "MR",
+          "MS",
+          "MT",
+          "MU",
+          "MV",
+          "MW",
+          "MX",
+          "MY",
+          "MZ",
+          "NA",
+          "NC",
+          "NE",
+          "NF",
+          "NG",
+          "NI",
+          "NL",
+          "NO",
+          "NP",
+          "NR",
+          "NU",
+          "NZ",
+          "OM",
+          "PA",
+          "PE",
+          "PF",
+          "PG",
+          "PH",
+          "PK",
+          "PL",
+          "PM",
+          "PN",
+          "PR",
+          "PS",
+          "PT",
+          "PW",
+          "PY",
+          "QA",
+          "RE",
+          "RO",
+          "RS",
+          "RU",
+          "RW",
+          "SA",
+          "SB",
+          "SC",
+          "SD",
+          "SE",
+          "SG",
+          "SH",
+          "SI",
+          "SJ",
+          "SK",
+          "SL",
+          "SM",
+          "SN",
+          "SO",
+          "SR",
+          "SS",
+          "ST",
+          "SV",
+          "SX",
+          "SY",
+          "SZ",
+          "TC",
+          "TD",
+          "TF",
+          "TG",
+          "TH",
+          "TJ",
+          "TK",
+          "TL",
+          "TM",
+          "TN",
+          "TO",
+          "TR",
+          "TT",
+          "TV",
+          "TW",
+          "TZ",
+          "UA",
+          "UG",
+          "UM",
+          "US",
+          "UY",
+          "UZ",
+          "VA",
+          "VC",
+          "VE",
+          "VG",
+          "VI",
+          "VN",
+          "VU",
+          "WF",
+          "WS",
+          "YE",
+          "YT",
+          "ZA",
+          "ZM",
+          "ZW"
+        ]
+      }
+    },
+    "sourceOrganization": {
+      "minItems": 1,
+      "description": "Institution which developed the software.",
+      "type": "array",
+      "title": "sourceOrganization",
+      "items": { "$ref": "#/$defs/Organization" }
+    },
+    "funding": {
+      "minItems": 1,
+      "description": "Information on the funding which was used to develop the software.",
+      "type": "array",
+      "title": "funding",
+      "items": { "$ref": "#/$defs/Grant" }
+    },
+    "contributor": {
+      "minItems": 1,
+      "description": "A person who has contributed to the software. A contributor refers to anyone who aids in software development in any capacity, from coding to testing, highlighting the collaborative nature of software projects.",
+      "type": "array",
+      "title": "contributor",
+      "items": { "$ref": "#/$defs/Person" }
+    },
+    "author": {
+      "minItems": 1,
+      "description": "A person who has authored the software. An author in software authorship is someone who significantly contributes to the creation and development of software, including roles like coding, project management, and documentation.",
+      "type": "array",
+      "title": "author",
+      "items": { "$ref": "#/$defs/Person" }
+    },
+    "maintainer": {
+      "description": "Individual responsible for maintaining the software.",
+      "title": "maintainer",
+      "type": "array",
+      "items": { "$ref": "#/$defs/Person" }
+    },
+    "downloadUrl": {
+      "description": "If the file can be downloaded, URL to download the binary.",
+      "type": "string",
+      "title": "downloadUrl"
+    },
+    "codeRepository": {
+      "description": "Link (URL) to the repository where the un-compiled, human readable code and related code is located (SVN, GitHub, CodePlex, institutional GitLab instance, etc.).",
+      "type": "string",
+      "title": "codeRepository"
+    },
+    "documentation": {
+      "description": "Link (URL) to the documentation describing the code and is useful for developers.",
+      "title": "documentation",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "readme": {
+      "description": "Link (URL) to the documentation describing the code and is useful for developers.",
+      "type": "string",
+      "title": "readme"
+    },
+    "buildInstruction": {
+      "description": "Link (URL) to installation instructions/documentation.",
+      "type": "string",
+      "title": "buildInstruction"
+    },
+    "requiredTrainingPeriod": {
+      "description": "How long would a researcher need to be able to use the software?",
+      "type": "string",
+      "title": "requiredTrainingPeriod"
+    },
+    "supportGiven": {
+      "description": "Is support for the software provided?",
+      "type": "boolean",
+      "title": "supportGiven"
+    },
+    "example": {
+      "minItems": 1,
+      "description": "Code examples for using the software.",
+      "type": "array",
+      "title": "example",
+      "items": { "$ref": "#/$defs/Example" }
+    },
+    "usedInPublication": {
+      "minItems": 1,
+      "description": "A publication which uses the software for its research.",
+      "type": "array",
+      "title": "usedInPublication",
+      "items": { "$ref": "#/$defs/ScholarlyArticle" }
+    },
+    "communityInteractions": {
+      "minItems": 1,
+      "description": "Ways how the software developers interact with the software users (community).",
+      "type": "array",
+      "title": "communityInteractions",
+      "items": { "$ref": "#/$defs/CommunityInteraction" }
+    },
+    "review": {
+      "minItems": 1,
+      "description": "A review of the software.",
+      "type": "array",
+      "title": "review",
+      "items": { "$ref": "#/$defs/Review" }
+    },
+    "tests": {
+      "minItems": 1,
+      "description": "Information on the tests of the software.",
+      "type": "array",
+      "title": "tests",
+      "items": { "$ref": "#/$defs/TestCollection" }
+    },
+    "validation": {
+      "minItems": 1,
+      "description": "Information on validations done for the software. Validation refers to whether the software produces results that correspond to real-world properties.",
+      "type": "array",
+      "title": "validation",
+      "items": { "$ref": "#/$defs/Validation" }
+    },
+    "output": {
+      "minItems": 1,
+      "description": "Description of the output functions of the software (e.g., APIs)",
+      "type": "array",
+      "title": "output",
+      "items": { "$ref": "#/$defs/Interface" }
+    },
+    "input": {
+      "minItems": 1,
+      "description": "Description of the input functions of the software (e.g., APIs)",
+      "type": "array",
+      "title": "input",
+      "items": { "$ref": "#/$defs/Interface" }
+    },
+    "compatibleHardware": {
+      "description": "Hardware which is compatible to this software (e.g., in labs).",
+      "title": "compatibleHardware",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "compatibleSoftware": {
+      "minItems": 1,
+      "description": "A software which can directly be used with the software without further changes.",
+      "type": "array",
+      "title": "compatibleSoftware",
+      "items": { "$ref": "#/$defs/SoftwareApplication" }
+    },
+    "compatibleData": {
+      "description": "Data which is compatible to this software.",
+      "title": "compatibleData",
+      "type": "array",
+      "items": { "$ref": "#/$defs/DataSet" }
+    },
+    "usedData": {
+      "description": "Data that is directly used by the provided software",
+      "title": "usedData",
+      "type": "array",
+      "items": { "$ref": "#/$defs/DataSet" }
+    },
+    "purpose": {
+      "description": "A general goal/purpose of the software.",
+      "title": "purpose",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "method": {
+      "description": "An used method in the software.",
+      "title": "method",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coversSector": {
+      "description": "A supported sector of the software. A sector is generically dependent continuant that is a subdivision of a system.",
+      "title": "coversSector",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "agriculture, forestry and land use sector",
+          "building sector",
+          "commercial sector",
+          "electricity sector",
+          "energy demand sector",
+          "energy transformation sector",
+          "heating and cooling sector",
+          "household sector",
+          "industry sector",
+          "mineral oil refining sector",
+          "transport sector",
+          "waste and wastewater sector"
+        ]
+      }
+    },
+    "technology": {
+      "description": "A supported energy technology of the software.",
+      "title": "technology",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "carbon capture and storage technology",
+          "chemical energy storage technology",
+          "coal power technology",
+          "electric mobility technology",
+          "electrical energy storage technology",
+          "energy storage technology",
+          "energy technology",
+          "fuel power technology",
+          "geothermal heat technology",
+          "geothermal power technology",
+          "heat generation technology",
+          "hydro power technology",
+          "kinetic energy storage technology",
+          "manufacturing technology",
+          "marine hydro power technology",
+          "mobility technology",
+          "non-energy use technology",
+          "nuclear power technology",
+          "offshore wind power technology",
+          "onshore wind power technology",
+          "photovoltaic technology",
+          "potential energy storage technology",
+          "power generation technology",
+          "power-to-fuel technology",
+          "power-to-gas technology",
+          "power-to-liquid technology",
+          "pumped hydro storage power technology",
+          "reservoir hydro storage power technology",
+          "run of river power technology",
+          "sector coupling technology",
+          "solar power technology",
+          "solar thermal heat technology",
+          "solar thermal power technology",
+          "thermal energy storage technology",
+          "wind power technology"
+        ]
+      }
+    },
+    "assumption": {
+      "description": "A required assumption of the software.",
+      "title": "assumption",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "useCase": {
+      "description": "Other supported use case, e.g., a research question which can be answered with the software besides the main goal.",
+      "title": "useCase",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitation": {
+      "description": "A limitation of the software.",
+      "title": "limitation",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "parameter": {
+      "description": "A relevant internal parameter of the software.",
+      "title": "parameter",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "featureList": {
+      "description": "A feature of the software.",
+      "title": "featureList",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "energyComponent": {
+      "minItems": 1,
+      "description": "A component of the energy system included in the software.",
+      "type": "array",
+      "title": "energyComponent",
+      "items": { "$ref": "#/$defs/EnergyComponent" }
+    },
+    "temporalCoverage": {
+      "description": "Time scope the software was developed for (e.g. 2010, 2050).",
+      "title": "temporalCoverage",
+      "enum": [
+        "Long term (>=15)",
+        "Medium term (>5-<15)",
+        "Other",
+        "Short term (<= 5 years)"
+      ]
+    },
+    "stationaryVsTransient": {
+      "description": "Does the software support stationary or transient effects?",
+      "title": "stationaryVsTransient",
+      "enum": [
+        "Stationary",
+        "Transient"
+      ]
+    },
+    "hasTemporalResolution": {
+      "description": "Supported temporal resolution of the software. Temporal resolution is the resolution that indicates time-dependent the level of detail.",
+      "title": "hasTemporalResolution",
+      "type": "array",
+      "items": {
+        "enum": [
+          "annual",
+          "daily",
+          "hourly",
+          "minutely",
+          "monthly",
+          "none",
+          "other",
+          "quarter-hourly",
+          "secondly",
+          "unlimited",
+          "weekly"
+        ]
+      }
+    },
+    "hasSpatialResolution": {
+      "description": "Supported spatial resolution of the software. Spatial resolution is the resolution that indicates the geographical level of detail.",
+      "title": "hasSpatialResolution",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dimensions": {
+      "description": "Supported dimensions of the software.",
+      "title": "dimensions",
+      "type": "array",
+      "items": {
+        "enum": [
+          "1D",
+          "2D",
+          "3D"
+        ]
+      }
+    },
+    "spatialScope": {
+      "description": "Geo scope the software was developed for (e.g., microgrid, Germany, Europe).",
+      "type": "string",
+      "title": "spatialScope"
+    },
+    "spatialCoverage": {
+      "description": "Regions covered by the model. Leave this blank if the model and data are not limited to a specific region. Examples include: USA, Canada, Germany, western Europe.",
+      "title": "spatialCoverage",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supportedVoltageLevel": {
+      "description": "Supported voltage level of the software.",
+      "title": "supportedVoltageLevel",
+      "type": "array",
+      "items": {
+        "enum": [
+          "High Voltage",
+          "Low Voltage",
+          "Medium Voltage",
+          "None"
+        ]
+      }
+    },
+    "usedOptimization": {
+      "minItems": 1,
+      "description": "Information on an optimization included in the software.",
+      "type": "array",
+      "title": "usedOptimization",
+      "items": { "$ref": "#/$defs/OptimizationTool" }
+    },
+    "typicalHardware": {
+      "description": "Typical minimal hardware which is required to run the software.",
+      "title": "typicalHardware",
+      "type": "array",
+      "items": {
+        "enum": [
+          "Desktop Computer/Work station",
+          "HPC",
+          "Laptop"
+        ]
+      }
+    },
+    "typicalExecutionTime": {
+      "description": "Typical execution time of the software in seconds.",
+      "title": "typicalExecutionTime",
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "processorRequirements": {
+      "description": "Processor architecture required to run the application (e.g. IA64).",
+      "type": "string",
+      "title": "processorRequirements"
+    },
+    "memoryRequirements": {
+      "description": "Minimum memory requirements.",
+      "type": "string",
+      "title": "memoryRequirements"
+    },
+    "storageRequirements": {
+      "description": "Storage requirements (free space required).",
+      "type": "string",
+      "title": "storageRequirements"
+    },
+    "realtimeCapability": {
+      "description": "What kind of realtime simulations are supported by the software?",
+      "title": "realtimeCapablity",
+      "type": "array",
+      "items": {
+        "enum": [
+          "Firm",
+          "Hard",
+          "None",
+          "Soft"
+        ]
+      }
+    },
+    "parallelizationCapability": {
+      "description": "Does the software support parallization?",
+      "type": "boolean",
+      "title": "parallelizationCapability"
+    },
+    "targetProduct": {
+      "description": "Target programming enviroments to which the code applies. If applies to several versions, just the product name can be used.",
+      "title": "targetProduct",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "operatingSystem": {
+      "title": "operatingSystem",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Android",
+          "Linux",
+          "MacOS",
+          "Microsoft Windows",
+          "iOS"
+        ]
+      }
+    },
+    "softwareRequirements": {
+      "description": "Required software dependencies.",
+      "title": "softwareRequirements",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fileSize": {
+      "description": "Size of the application / package (e.g. 18MB). In the absence of a unit (MB, KB etc.), KB will be assumed.",
+      "type": "string",
+      "title": "fileSize"
+    },
+    "metadataVersion": {
+      "description": "The type and version number of the metadata.",
+      "type": "string",
+      "title": "schemaVersion"
+    },
+    "sdPublisher": {
+      "description": "Indicates the party responsible for generating and publishing this metadata.",
+      "type": "string",
+      "title": "sdPublisher"
+    },
+    "sdLicense": {
+      "minItems": 1,
+      "description": "The license of the provided metadata.",
+      "type": "array",
+      "title": "sdLicense",
+      "items": { "$ref": "#/$defs/CreativeWork" }
+    }
+  },
+  "$id": "https://nfdi4energy.github.io/ERSmeta/#ersmeta:EnergyResearchSoftware",
+  "$defs": {
+    "@context": {
+      "format": "iri-reference",
+      "$comment": "The URL of the JSON-LD @context",
+      "type": "string"
+    },
+    "Validation": {
+      "description": "",
+      "type": "object",
+      "title": "Validation",
+      "required": [],
+      "properties": {
+        "additionalType": {
+          "description": "Type of the validation.",
+          "title": "additionalType",
+          "enum": [
+            "Analytical verification",
+            "Empirical validation",
+            "Inter-model comparison"
+          ]
+        },
+        "similarityOfResults": {
+          "description": "Factor on how close the validation was.",
+          "type": "string",
+          "title": "similarityOfResults"
+        },
+        "url": {
+          "description": "Link (URL) to further information on the validation.",
+          "type": "string",
+          "title": "url"
+        }
+      }
+    },
+    "Grant": {
+      "description": "A grant, typically financial or otherwise quantifiable, of resources. Typically a funder sponsors some MonetaryAmount to an Organization or Person, sometimes not necessarily via a dedicated or long-lived Project, resulting in one or more outputs, or fundedItems. For financial sponsorship, indicate the funder of a MonetaryGrant. For non-financial support, indicate sponsor of Grants of resources (e.g. office space). Grants support activities directed towards some agreed collective goals, often but not always organized as Projects. Long-lived projects are sometimes sponsored by a variety of grants over time, but it is also common for a project to be associated with a single grant. The amount of a Grant is represented using amount as a MonetaryAmount.",
+      "type": "object",
+      "title": "",
+      "required": [],
+      "properties": {
+        "name": {
+          "description": "Name of the project during which the software was developed.",
+          "type": "string",
+          "title": "projectName"
+        },
+        "identifier": {
+          "description": "An identifying grant number, in case of a publicly funded project, this number is assigned by the funding agency.",
+          "type": "string",
+          "title": "grantNo"
+        },
+        "funder": {
+          "minItems": 1,
+          "description": "A organization that supports (sponsors) something through some kind of financial contribution.",
+          "type": "array",
+          "title": "funder",
+          "items": { "$ref": "#/$defs/Organization" }
+        }
+      }
+    },
+    "Organization": {
+      "description": "An organization such as a school, NGO, corporation, club, etc.",
+      "type": "object",
+      "title": "Organization",
+      "required": [],
+      "properties": {
+        "legalName": {
+          "description": "The official name of the organization, e.g. the registered company name.",
+          "type": "string",
+          "title": "legalName"
+        },
+        "identifier": {
+          "description": "URL identifier, ideally a ROR for institutions.",
+          "type": "string",
+          "title": "identifier"
+        }
+      }
+    },
+    "MonetaryAmount": {
+      "description": "A monetary value or range. This type can be used to describe an amount of money such as $50 USD, or a range as in describing a bank account being suitable for a balance between ?1,000 and ?1,000,000 GBP, or the value of a salary, etc. It is recommended to use PriceSpecification Types to describe the price of an Offer, Invoice, etc.",
+      "type": "object",
+      "title": "MonetaryAmount",
+      "required": [],
+      "properties": {
+        "currency": {
+          "description": "The currency in which the monetary amount is expressed. Use standard formats: ISO 4217 currency format, e.g. USD; Ticker symbol for cryptocurrencies, e.g. BTC; well known names for Local Exchange Trading Systems (LETS) and other currency types, e.g. Ithaca HOUR.",
+          "type": "string",
+          "title": "currency"
+        },
+        "value": {
+          "description": "The value of the estimatedCost.",
+          "type": "string",
+          "title": "value"
+        }
+      }
+    },
+    "DataSet": {
+      "description": "A body of structured information describing some topic(s) of interest.",
+      "type": "object",
+      "title": "DataSet",
+      "required": [],
+      "properties": {
+        "identifier": {
+          "description": "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc.",
+          "type": "string",
+          "title": "identifier"
+        },
+        "encodingFormat": {
+          "description": "Format of the dataset.",
+          "title": "encodingFormat",
+          "type": "array",
+          "items": {
+            "enum": [
+              "binary",
+              "csv",
+              "DataFrame/Serie",
+              "db",
+              "JSON",
+              "mat",
+              "mdf5",
+              "other",
+              "Pandas",
+              "txt",
+              "xml",
+              "xlsx",
+              "YAML"
+            ]
+          }
+        },
+        "url": {
+          "description": "Link (URL) to the dataset.",
+          "title": "url",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "CreativeWork": {
+      "description": "The most generic kind of creative work, including books, movies, photographs, software programs, etc.",
+      "type": "object",
+      "title": "CreativeWork",
+      "required": [],
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "description": "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc.",
+          "title": "identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the item.",
+          "title": "name"
+        }
+      }
+    },
+    "CommunityInteraction": {
+      "description": "Interaction with the community of the research software.",
+      "type": "object",
+      "title": "CommunityInteraction",
+      "required": [],
+      "properties": {
+        "additionalType": {
+          "description": "Type of the interaction.",
+          "title": "additionalType",
+          "enum": [
+            "Forum",
+            "Github discussions",
+            "In-person meet-ups",
+            "Issues",
+            "Mailinglist",
+            "Online meetings"
+          ]
+        },
+        "url": {
+          "description": "Link (URL) to further information on the community interaction.",
+          "type": "string",
+          "title": "url"
+        }
+      }
+    },
+    "Review": {
+      "description": "A review of a software.",
+      "type": "object",
+      "title": "Review",
+      "required": [],
+      "properties": {
+        "reviewAspect": {
+          "description": "This Review is relevant to this part or facet of the object being review.",
+          "type": "string",
+          "title": "reviewAspect"
+        },
+        "reviewBody": {
+          "description": "The actual body of the review.",
+          "type": "string",
+          "title": "reviewBody"
+        },
+        "abstract": {
+          "description": "A review of the source code.",
+          "type": "string",
+          "title": "abstract"
+        }
+      }
+    },
+    "EnergyComponent": {
+      "description": "An energy component modelled within a simulation software",
+      "type": "object",
+      "title": "EnergyComponent",
+      "required": [],
+      "properties": {
+        "identifier": {
+          "description": "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as Textual strings or as URL (URI) links. See background notes for more details.",
+          "type": "string",
+          "title": "identifier"
+        },
+        "additionalType": {
+          "description": "Type of the component, e.g., pv",
+          "title": "additionalType",
+          "enum": [
+            "carbon capture and storage technology",
+            "chemical energy storage technology",
+            "coal power technology",
+            "electric mobility technology",
+            "electrical energy storage technology",
+            "energy storage technology",
+            "energy technology",
+            "fuel power technology",
+            "geothermal heat technology",
+            "geothermal power technology",
+            "heat generation technology",
+            "hydro power technology",
+            "kinetic energy storage technology",
+            "manufacturing technology",
+            "marine hydro power technology",
+            "mobility technology",
+            "non-energy use technology",
+            "nuclear power technology",
+            "offshore wind power technology",
+            "onshore wind power technology",
+            "photovoltaic technology",
+            "potential energy storage technology",
+            "power generation technology",
+            "power-to-fuel technology",
+            "power-to-gas technology",
+            "power-to-liquid technology",
+            "pumped hydro storage power technology",
+            "reservoir hydro storage power technology",
+            "run of river power technology",
+            "sector coupling technology",
+            "solar power technology",
+            "solar thermal heat technology",
+            "solar thermal power technology",
+            "thermal energy storage technology",
+            "wind power technology"
+          ]
+        },
+        "name": {
+          "description": "Name of the component.",
+          "type": "string",
+          "title": "name"
+        },
+        "levelOfDetail": {
+          "description": "Level of detail of the component.",
+          "title": "levelOfDetail",
+          "enum": [
+            "high (nonlinear equations with a high number of parameters)",
+            "low (simple timeseries)",
+            "middle (linear equations with some parameters)"
+          ]
+        }
+      }
+    },
+    "OptimizationTool": {
+      "description": "A tool used for optimization",
+      "type": "object",
+      "title": "OptimizationTool",
+      "required": [],
+      "properties": {
+        "featureList": {
+          "description": "Features of the optimization.",
+          "title": "featureList",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "method": {
+          "description": "Method of the optimization.",
+          "title": "method",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "problemType": {
+          "description": "Problem class of the optimization.",
+          "type": "string",
+          "title": "problemType"
+        },
+        "solver": {
+          "description": "Used solver for the optimization.",
+          "title": "solver",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Example": {
+      "description": "Example for a software usage",
+      "type": "object",
+      "title": "Example",
+      "required": [],
+      "properties": {
+        "additionalType": {
+          "description": "Type of the example.",
+          "title": "additionalType",
+          "enum": [
+            "Long",
+            "Minimal",
+            "Paper",
+            "Test"
+          ]
+        },
+        "name": {
+          "description": "Name of the example.",
+          "type": "string",
+          "title": "name"
+        },
+        "url": {
+          "description": "Link (URL) to the example.",
+          "type": "string",
+          "title": "url"
+        }
+      }
+    },
+    "ScholarlyArticle": {
+      "description": "A scholarly article.",
+      "type": "object",
+      "title": "ScholarlyArticle",
+      "required": [],
+      "properties": {
+        "identifier": {
+          "description": "URL identifier, ideally a DOI for a publication.",
+          "type": "string",
+          "title": "identifier"
+        }
+      }
+    },
+    "SoftwareApplication": {
+      "description": "A software application.",
+      "type": "object",
+      "title": "CreativeWork",
+      "required": [],
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "description": "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc.,",
+          "title": "identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the compatible software.",
+          "title": "name"
+        },
+        "url": {
+          "description": "Link (URL) to the software.",
+          "title": "url",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "container_language": {
+      "patternProperties": {
+        "^[A-Za-z]{2,3}$": {
+          "$comment": "Overly simplified version of the regex. See https://github.com/w3c/wot-thing-description/blob/main/validation/td-json-schema-validation.json for a complete regex",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "Person": {
+      "description": "A person (alive, dead, undead, or fictional).",
+      "type": "object",
+      "title": "Person",
+      "required": [
+        "givenName",
+        "familyName"
+      ],
+      "properties": {
+        "identifier": {
+          "description": "URL identifier, ideally an ORCID ID for individuals, a FundRef ID for funders.",
+          "type": "string",
+          "title": "identifier"
+        },
+        "givenName": {
+          "description": "Given name. In the U.S., the first name of a Person. This can be used along with familyName instead of the name property.",
+          "type": "string",
+          "title": "givenName"
+        },
+        "familyName": {
+          "description": "Family name. In the U.S., the last name of an Person. This can be used along with givenName instead of the name property.",
+          "type": "string",
+          "title": "familyName"
+        },
+        "roleName": {
+          "description": "Detailed role of a person.",
+          "title": "roleName",
+          "type": "array",
+          "items": {
+            "enum": [
+              "Architecture",
+              "Coding",
+              "Debugging",
+              "Design",
+              "Documentation",
+              "Maintenance",
+              "Management",
+              "Support",
+              "Testing"
+            ]
+          }
+        },
+        "email": {
+          "description": "Email address.",
+          "title": "email",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "TestCollection": {
+      "description": "A collection of Software Tests",
+      "type": "object",
+      "title": "TestCollection",
+      "required": [],
+      "properties": {
+        "collectionSize": {
+          "description": "Number of the tests of the software.",
+          "type": "string",
+          "title": "collectionSize"
+        },
+        "url": {
+          "description": "Link (URL) to one or multiple test case.",
+          "title": "url",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Interface": {
+      "description": "An interface of a software",
+      "type": "object",
+      "title": "Interface",
+      "required": [],
+      "properties": {
+        "identifier": {
+          "description": "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as Textual strings or as URL (URI) links. See background notes for more details.",
+          "type": "string",
+          "title": "identifier"
+        },
+        "usedStandard": {
+          "description": "Supported standards of the API.",
+          "title": "usedStandard",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "example": {
+          "description": "Example for the interface.",
+          "title": "example",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "description": "Description of the content exchanged via the interface.",
+          "type": "string",
+          "title": "description"
+        },
+        "encodingFormat": {
+          "description": "Description of the allowed encoding format of the interface, e.g., csv",
+          "title": "encodingFormat",
+          "type": "array",
+          "items": {
+            "enum": [
+              "binary",
+              "csv",
+              "DataFrame/Serie",
+              "db",
+              "JSON",
+              "mat",
+              "mdf5",
+              "other",
+              "Pandas",
+              "txt",
+              "xml",
+              "xlsx",
+              "YAML"
+            ]
+          }
+        },
+        "hasTemporalResolution": {
+          "description": "Description on the required temporal resolution for the interface.",
+          "title": "hasTemporalResolution",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "annual",
+              "daily",
+              "hourly",
+              "minutely",
+              "monthly",
+              "none",
+              "other",
+              "quarter-hourly",
+              "secondly",
+              "unlimited",
+              "weekly"
+            ]
+          }
+        },
+        "required": {
+          "description": "Is it required to provide input to the interface?",
+          "type": "boolean",
+          "title": "required"
+        }
+      }
+    }
+  }
+}

@@ -1,3 +1,5 @@
+name: oeplatform
+
 volumes:
   pgdata:
   fuseki_databases:
@@ -71,6 +73,14 @@ services:
       LOCAL_DB_HOST: postgres
       VITE_DEV_MODE: "True"
       VITE_DEV_SERVER_URL: "http://vite:5173"
+      SOFTWARE_REGISTRY_HOST: fuseki
+      SOFTWARE_REGISTRY_PORT: "3030"
+      SOFTWARE_REGISTRY_DATASET: software_registry
+      FUSEKI_USER: "admin"
+      FUSEKI_PASSWORD: "admin"
+      SMECS_URL: "http://smecs:8000"
+      SMECS_EXTERNAL_URL: "http://localhost:8001"
+      OEP_API_BASE: "http://web:8000/nfdi-registry/v1"
     depends_on:
       - postgres
 
@@ -123,6 +133,25 @@ services:
       - ./serviceConfigs/ontop:/opt/ontop-config
     depends_on:
       - postgres
+
+  smecs:
+    build:
+      context: ../smecs
+      dockerfile: Dockerfile
+    container_name: smecs
+    ports:
+      - "8001:8000"
+    environment:
+      SOFTWARE_REGISTRY_HOST: fuseki
+      SOFTWARE_REGISTRY_PORT: "3030"
+      SOFTWARE_REGISTRY_DATASET: software_registry
+      FUSEKI_USER: "${FUSEKI_USER}"
+      FUSEKI_PASSWORD: "${FUSEKI_PASSWORD}"
+      OEP_API_BASE: "http://web:8000/nfdi-registry/v1"
+      OEP_EXTERNAL_URL: "http://localhost:8000"
+      SMECS_EXTERNAL_URL: "http://localhost:8001"
+    depends_on:
+      - fuseki
 
   lookup:
     restart: unless-stopped
